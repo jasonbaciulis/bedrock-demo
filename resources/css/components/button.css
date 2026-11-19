@@ -41,7 +41,7 @@
     }
 
     .btn--xl {
-        @apply h-12 px-8 has-[>svg]:px-4;
+        @apply h-11 gap-2 px-5 text-base [&_svg:not([class*='size-'])]:size-5;
     }
 
     .btn--icon {

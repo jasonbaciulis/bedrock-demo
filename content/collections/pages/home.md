@@ -26,7 +26,7 @@ blocks:
         link_type: url
         target_blank: false
         url: '#components'
-        variant: ghost
+        variant: secondary
   -
     id: s343JCRf
     type: style_guide
