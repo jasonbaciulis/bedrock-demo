@@ -330,9 +330,7 @@
                             {{ loop times="8" }}
                                 <s:partial:components.ui.carousel.item>
                                     <div class="p-1">
-                                        <div
-                                            class="card aspect-square items-center justify-center"
-                                        >
+                                        <div class="card aspect-square items-center justify-center">
                                             <span class="text-3xl font-semibold">
                                                 {{ count }}
                                             </span>
@@ -419,28 +417,27 @@
                                     explains how we handle your data.
                                 </p>
                                 <p>
-                                    You're responsible for the content you upload and for
-                                    keeping your password safe. Tell us right away if you think
-                                    someone else has used your account.
+                                    You're responsible for the content you upload and for keeping
+                                    your password safe. Tell us right away if you think someone else
+                                    has used your account.
                                 </p>
                                 <p>
                                     We may change the service, and these terms, as the product
-                                    grows. When a change affects you, we'll let you know by
-                                    email at least 30 days before it takes effect.
+                                    grows. When a change affects you, we'll let you know by email at
+                                    least 30 days before it takes effect.
                                 </p>
                                 <p>
-                                    You can stop using the service at any time. We'll keep your
-                                    data for 30 days after you close your account, so you can
-                                    export it, and then delete it.
+                                    You can stop using the service at any time. We'll keep your data
+                                    for 30 days after you close your account, so you can export it,
+                                    and then delete it.
                                 </p>
                                 <p>
-                                    The service is provided as is. To the extent the law allows,
-                                    we aren't liable for indirect damages, lost profits or lost
-                                    data.
+                                    The service is provided as is. To the extent the law allows, we
+                                    aren't liable for indirect damages, lost profits or lost data.
                                 </p>
                                 <p>
-                                    If you have questions about these terms, write to us. We
-                                    read every message and reply within two working days.
+                                    If you have questions about these terms, write to us. We read
+                                    every message and reply within two working days.
                                 </p>
                             </s:partial:components.ui.dialog.body>
                             <s:partial:components.ui.dialog.footer>
@@ -533,11 +530,7 @@
             {{# Mock pagination #}}
             <div class="card">
                 <nav class="flex items-center justify-center gap-1">
-                    <s:partial:components.ui.button
-                        as="button"
-                        variant="ghost"
-                        class="shrink-0"
-                    >
+                    <s:partial:components.ui.button as="button" variant="ghost" class="shrink-0">
                         <s:svg src="heroicons/outline/chevron-left" class="size-4" />
                         <span class="sr-only lg:not-sr-only">Previous</span>
                     </s:partial:components.ui.button>
@@ -572,11 +565,7 @@
                         />
                     </div>
 
-                    <s:partial:components.ui.button
-                        as="button"
-                        variant="ghost"
-                        class="shrink-0"
-                    >
+                    <s:partial:components.ui.button as="button" variant="ghost" class="shrink-0">
                         <span class="sr-only lg:not-sr-only">Next</span>
                         <s:svg src="heroicons/outline/chevron-right" class="size-4" />
                     </s:partial:components.ui.button>
@@ -594,31 +583,37 @@
                         as="button"
                         variant="outline"
                         label="Success"
-                        x_click="$dispatch('toast', @{ message: 'Saved!', description: 'Anyone with a link can now view this file.', type: 'success', dismissible: true })"
+                        x_click="$toast.success('Saved!', @{ description: 'Anyone with a link can now view this file.' })"
                     />
                     <s:partial:components.ui.button
                         as="button"
                         variant="outline"
                         label="Error"
-                        x_click="$dispatch('toast', @{ message: 'There was an error!', type: 'error' })"
+                        x_click="$toast.error('There was an error!')"
                     />
                     <s:partial:components.ui.button
                         as="button"
                         variant="outline"
                         label="Warning"
-                        x_click="$dispatch('toast', @{ message: 'This is a warning', type: 'warning' })"
+                        x_click="$toast.warning('This is a warning')"
                     />
                     <s:partial:components.ui.button
                         as="button"
                         variant="outline"
                         label="Info"
-                        x_click="$dispatch('toast', @{ message: 'This is an info message', type: 'info' })"
+                        x_click="$toast.info('This is an info message')"
                     />
                     <s:partial:components.ui.button
                         as="button"
                         variant="outline"
                         label="Default"
-                        x_click="$dispatch('toast', @{ message: 'This is a default toast' })"
+                        x_click="$toast('This is a default toast')"
+                    />
+                    <s:partial:components.ui.button
+                        as="button"
+                        variant="outline"
+                        label="Loading"
+                        x_click="$toast.promise(() => new Promise(resolve => setTimeout(resolve, 2000)), @{ loading: 'Uploading photos…', success: 'Photos uploaded', error: 'Upload failed' })"
                     />
                 </div>
             </div>

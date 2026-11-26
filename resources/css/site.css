@@ -42,6 +42,7 @@ CSS folder structure is based on ITCSS:
 @import './utilities/transition-fade.css';
 @import './utilities/transition-menu.css';
 @import './utilities/transition-popover.css';
+@import './utilities/transition-toast.css';
 @import './utilities/container.css';
 @import './utilities/headings.css';
 @import './utilities/site-grid.css';
