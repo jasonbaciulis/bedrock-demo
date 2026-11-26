@@ -613,7 +613,7 @@
                         as="button"
                         variant="outline"
                         label="Loading"
-                        x_click="$toast.promise(() => new Promise(resolve => setTimeout(resolve, 2000)), @{ loading: 'Uploading photos…', success: 'Photos uploaded', error: 'Upload failed' })"
+                        x_click="$toast.promise(() => new Promise(resolve => setTimeout(resolve, 2000)), @{ loading: 'Uploading photos…', success: @{ title: 'Photos uploaded', action: @{ label: 'Undo', onAction: () => $toast('Upload undone') } }, error: 'Upload failed' })"
                     />
                 </div>
             </div>

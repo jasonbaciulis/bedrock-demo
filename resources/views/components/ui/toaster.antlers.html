@@ -12,9 +12,6 @@ types:
   error:
     icon: 'heroicons/outline/x-circle'
     class: 'text-danger group-data-[type=error]/toast:block'
-  loading:
-    icon: 'heroicons/outline/arrow-path'
-    class: 'animate-spin group-data-[type=loading]/toast:block motion-reduce:animate-none'
 ---
 
 {{ once }}
@@ -25,7 +22,7 @@ types:
 <ui-toast-region
     side="bottom"
     align="end"
-    class="inset-x-4 bottom-[calc(--spacing(4)+var(--keyboard-inset,0px))] h-(--toast-front-height) max-w-sm outline-none data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*(--spacing(3)))] sm:left-auto sm:w-full"
+    class="inset-s-[env(safe-area-inset-left,0px)] mx-4 mb-4 h-(--toast-front-height) max-w-sm outline-none data-expanded:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*(--spacing(3)))] sm:inset-s-auto sm:w-full"
 >
     <template>
         <ui-toast
@@ -45,6 +42,9 @@ types:
                         class="{{ ['hidden size-4 shrink-0', type_styles:class] | classes }}"
                     />
                 {{ /foreach:view:types }}
+                <s:partial:components.ui.spinner
+                    class="hidden size-4 shrink-0 group-data-[type=loading]/toast:block motion-reduce:animate-none"
+                />
                 <div class="flex min-w-0 flex-1 flex-col gap-1">
                     <ui-toast-title class="text-sm font-medium"></ui-toast-title>
                     <ui-toast-description
@@ -52,7 +52,7 @@ types:
                     ></ui-toast-description>
                 </div>
                 <ui-toast-action>
-                    <button type="button" class="btn btn--outline btn--sm"></button>
+                    <button type="button" class="btn btn--primary btn--sm"></button>
                 </ui-toast-action>
                 <ui-toast-close>
                     <s:partial:components.ui.button
