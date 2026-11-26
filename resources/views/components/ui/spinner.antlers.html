@@ -4,7 +4,7 @@ x_show: ''
 ---
 
 <svg
-    class="{{ ['animate-spin', view:class] | classes | collapse_whitespace }}"
+    class="{{ ['animate-spin motion-reduce:animate-none', view:class] | classes | collapse_whitespace }}"
     {{ view:x_show ?= 'x-cloak' }}
     {{ view:x_show | attribute:x-show }}
     aria-hidden="true"
