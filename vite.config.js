@@ -10,10 +10,10 @@ export default defineConfig(({ mode }) => {
                 input: [
                     'resources/css/site.css',
                     'resources/js/site.js',
-                    'resources/js/embla.js',
                     'resources/js/lite-yt-embed.js',
                     'resources/css/lite-yt-embed.css',
                     'resources/js/components/accordion.js',
+                    'resources/js/components/carousel.js',
                     'resources/js/components/newsletter.js',
                     'resources/js/components/menu.js',
                     'resources/js/components/popover.js',

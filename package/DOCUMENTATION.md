@@ -26,9 +26,9 @@ Once you have started the development server with `composer run dev`, the websit
 
 ## Tools, libraries and addons used in the project
 - [Statamic](https://statamic.dev/) - Flat file Laravel CMS.
+- [UI SDK](https://ui-sdk.dev/docs/web-components) - Web components such as Select, Dialog, and Tabs as custom elements, built on ui-sdk's behaviors. They handle interactions, focus, and ARIA attributes. You write the HTML and styles.
 - [TailwindCSS](https://tailwindcss.com/docs/installation) - Utility-first CSS framework.
 - [Alpine.js](https://alpinejs.dev/start-here) - Rugged, minimal tool for composing behavior directly in your markup.
-- [Embla](https://www.embla-carousel.com) - A lightweight carousel library with fluid motion and great swipe precision.
 - [Laravel Horizon](https://laravel.com/docs/13.x/horizon) - Redis queue workers with a dashboard at `/horizon`.
 - [Laravel Boost](https://github.com/laravel/boost) - Accelerates AI-assisted development by providing the essential context that AI needs to generate high-quality, Laravel-specific code.
 - [Statamic MCP](https://statamic.com/addons/cboxdk/statamic-mcp) - MCP (Model Context Protocol) server for Statamic that provides AI assistants with structured access to Statamic's capabilities through a modern router-based architecture.
