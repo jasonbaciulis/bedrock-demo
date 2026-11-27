@@ -53,13 +53,13 @@ test('a form field without instructions or a character limit is described only b
         ->toContain(":aria-describedby=\"['', '', (form.invalid('email')) && 'aria-test-form-email-field-error'].filter(Boolean).join(' ') || false");
 })->with('form fieldtypes');
 
-test('the field wrapper renders the instructions of a form field exactly once', function (string $fieldtype): void {
-    $html = renderFormField($fieldtype, ['instructions' => 'Use your work address.', 'instructions_position' => 'above']);
+test('a form field renders its instructions exactly once', function (string $fieldtype): void {
+    $html = renderFormField($fieldtype, ['instructions' => 'Use your work address.']);
 
     expect(mb_substr_count($html, 'id="aria-test-form-email-field-instructions"'))->toBe(1);
 })->with('form fieldtypes');
 
-test('the field wrapper renders a field that collects no value without a label or an error', function (string $fieldtype): void {
+test('a field that collects no value renders without a label or an error', function (string $fieldtype): void {
     $html = renderFormField($fieldtype, ['text' => 'Read this first.']);
 
     expect($html)
