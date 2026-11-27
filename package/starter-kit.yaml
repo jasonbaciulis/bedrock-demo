@@ -42,7 +42,6 @@ export_paths:
   - resources/fieldsets
   - resources/forms/contact.yaml
   - resources/js/components
-  - resources/js/lib
   - resources/js/plugins
   - resources/js/lite-yt-embed.js
   - resources/js/site.js
