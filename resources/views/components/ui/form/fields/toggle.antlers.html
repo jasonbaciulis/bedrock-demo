@@ -21,7 +21,7 @@ class: ''
         "
         :aria-invalid="form.invalid('{{ handle }}')"
         {{ partial:components.ui.form.aria-describedby }}
-        class="relative focus-visible:border-ring focus-visible:ring-ring/50 data-checked:bg-primary data-unchecked:bg-input inline-flex h-4.5 w-8 shrink-0 cursor-pointer items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-3 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default after:absolute after:-inset-x-3 after:-inset-y-2"
+        class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-danger aria-invalid:ring-danger/20 data-checked:bg-primary data-unchecked:bg-input relative inline-flex h-4.5 w-8 shrink-0 cursor-pointer items-center rounded-full border border-transparent transition-all outline-none after:absolute after:-inset-x-3 after:-inset-y-2 focus-visible:ring-3 aria-invalid:ring-3 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default"
     >
         <ui-switch-thumb
             class="bg-background pointer-events-none block size-4 rounded-full ring-0 transition-transform motion-reduce:transition-none data-checked:translate-x-[calc(100%-2px)] rtl:data-checked:-translate-x-[calc(100%-2px)]"
