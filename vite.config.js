@@ -20,6 +20,7 @@ export default defineConfig(({ mode }) => {
                     'resources/js/components/combobox.js',
                     'resources/js/components/dialog.js',
                     'resources/js/components/number-input.js',
+                    'resources/js/components/switch.js',
                     'resources/js/components/tabs.js',
                     'resources/js/components/toast.js',
                     'resources/js/components/statamic-form.js',

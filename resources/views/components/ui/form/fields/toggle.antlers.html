@@ -3,57 +3,36 @@ model: ''
 class: ''
 ---
 
-<div
-    class="{{ ['flex items-center gap-3', view:class] | classes | collapse_whitespace }}"
-    x-data="{
-        on: false,
-        toggle() {
-            this.on = ! this.on
-            this.$refs.switch.focus()
-            this.{{ view:model }} = this.on
-            this.form.validate('{{ handle }}')
-        },
-    }"
->
-    <button
-        x-ref="switch"
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/switch.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<div class="{{ ['flex items-center gap-3', view:class] | classes | collapse_whitespace }}">
+    {{# The form submits its Alpine model, not FormData, so the value is copied into the model. #}}
+    <ui-switch
         id="{{ id }}"
-        type="button"
-        class="peer focus-visible:border-ring focus-visible:ring-ring/50 inline-flex h-[1.15rem] w-8 shrink-0 items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-3 disabled:cursor-not-allowed disabled:opacity-50"
-        :class="{ 'bg-primary': on, 'bg-input': !on }"
-        role="switch"
-        aria-labelledby="{{ id }}-label"
+        name="{{ handle }}"
+        {{ visibility === 'read_only' ?= 'read-only' }}
+        x-init="customElements.whenDefined('ui-switch').then(() => ($el.checked = Boolean({{ view:model }})))"
+        @checkedchange="
+            {{ view:model }} = $event.detail.value
+            if ($event.detail.reason === 'press') form.validate('{{ handle }}')
+        "
+        :aria-invalid="form.invalid('{{ handle }}')"
         {{ partial:components.ui.form.aria-describedby }}
-        :aria-checked="on.toString()"
-        @click="toggle()"
+        class="relative focus-visible:border-ring focus-visible:ring-ring/50 data-checked:bg-primary data-unchecked:bg-input inline-flex h-4.5 w-8 shrink-0 cursor-pointer items-center rounded-full border border-transparent shadow-xs transition-all outline-none focus-visible:ring-3 data-disabled:cursor-not-allowed data-disabled:opacity-50 data-readonly:cursor-default after:absolute after:-inset-x-3 after:-inset-y-2"
     >
-        <span
-            aria-hidden="true"
-            class="bg-background pointer-events-none block size-4 rounded-full ring-0 transition-transform"
-            :class="{
-                'translate-x-[calc(100%-2px)]': on,
-                'translate-x-0': !on,
-            }"
-        ></span>
-        <span class="sr-only">Toggle {{ handle | deslugify | title }}</span>
-    </button>
+        <ui-switch-thumb
+            class="bg-background pointer-events-none block size-4 rounded-full ring-0 transition-transform motion-reduce:transition-none data-checked:translate-x-[calc(100%-2px)] rtl:data-checked:-translate-x-[calc(100%-2px)]"
+        ></ui-switch-thumb>
+    </ui-switch>
 
     <label
         class="text-foreground prose prose-a:underline prose-a:hover:no-underline text-sm/none"
-        id="{{ id }}-label"
         for="{{ id }}"
     >
-        {{ inline_label }}
+        {{ inline_label ?: display }}
     </label>
-
-    <input
-        name="{{ handle }}"
-        aria-hidden="true"
-        tabindex="-1"
-        type="checkbox"
-        value="on"
-        :checked="on"
-        class="sr-only"
-    />
 </div>
 <s:partial:components.ui.form.instructions :instructions="instructions" :id="id" />
