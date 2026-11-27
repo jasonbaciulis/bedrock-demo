@@ -1,15 +1,23 @@
-<s:include:components.ui.form.input
+<s:partial:components.ui.form.label
+    :display="display"
     :id="id"
-    :name="name"
-    type="tel"
-    :autocomplete="autocomplete ?? 'tel'"
-    :placeholder="placeholder"
-    :character_limit="character_limit"
-    :readonly="visibility === 'read_only'"
-    :prepend="prepend"
-    :append="append"
-    :has_instructions="instructions"
-    x_model="form.{handle}"
-    x_aria_invalid="form.invalid('{handle}')"
-    x_change="form.validate('{handle}')"
+    :hide_display="hide_display"
 />
+<div class="grid gap-2">
+    <s:partial:components.ui.form.instructions :instructions="instructions" :id="id" />
+    <s:include:components.ui.form.input
+        :id="id"
+        :name="name"
+        type="tel"
+        :autocomplete="autocomplete ?? 'tel'"
+        :placeholder="placeholder"
+        :readonly="visibility === 'read_only'"
+        :prepend="prepend"
+        :append="append"
+        :has_instructions="instructions"
+        x_model="form.{handle}"
+        x_aria_invalid="form.invalid('{handle}')"
+        x_change="form.validate('{handle}')"
+    />
+    <s:partial:components.ui.form.error :handle="handle" :id="id" />
+</div>

@@ -1,11 +1,27 @@
-<s:include:components.ui.form.textarea
+<s:partial:components.ui.form.label
+    :display="display"
     :id="id"
-    :name="name"
-    :placeholder="placeholder"
-    :character_limit="character_limit"
-    :readonly="visibility === 'read_only'"
-    :has_instructions="instructions"
-    x_model="form.{handle}"
-    x_aria_invalid="form.invalid('{handle}')"
-    x_change="form.validate('{handle}')"
+    :hide_display="hide_display"
 />
+<div class="grid gap-2">
+    <s:partial:components.ui.form.instructions :instructions="instructions" :id="id" />
+    <s:include:components.ui.form.textarea
+        :id="id"
+        :name="name"
+        :placeholder="placeholder"
+        :character_limit="character_limit"
+        :readonly="visibility === 'read_only'"
+        :has_instructions="instructions"
+        x_model="form.{handle}"
+        x_aria_invalid="form.invalid('{handle}')"
+        x_change="form.validate('{handle}')"
+    />
+    {{ if character_limit }}
+        <s:partial:components.ui.form.char-counter
+            model="form.{handle}"
+            :character_limit="character_limit"
+            id="{id}-character-limit"
+        />
+    {{ /if }}
+    <s:partial:components.ui.form.error :handle="handle" :id="id" />
+</div>

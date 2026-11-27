@@ -1,12 +1,4 @@
----
-fields_without_label:
-  - 'radio'
-  - 'yes_no'
-  - 'toggle'
-  - 'checkboxes'
----
-
-{{# Statamic renders the field variable with resources/views/vendor/statamic/forms/fields/[form fieldtype handle]. #}}
+{{# Statamic renders the field variable with resources/views/vendor/statamic/forms/fields/[underlying fieldtype handle]. #}}
 {{ if type === 'hidden_input' }}
     <input
         type="hidden"
@@ -19,34 +11,7 @@ fields_without_label:
         <div
             class="{{ ['grid content-start gap-3', 'md:col-span-3' => width == '25', 'md:col-span-4' => width == '33', 'md:col-span-6' => width == '50', 'md:col-span-8' => width == '66', 'md:col-span-9' => width == '75', 'md:col-span-12' => width == '100'] | classes | collapse_whitespace }}"
         >
-            {{ if is_informative }}
-                {{ field }}
-            {{ else }}
-                {{ unless view:fields_without_label | contains(type) }}
-                    <s:partial:components.ui.form.label
-                        :display="display"
-                        :id="id"
-                        :hide_display="hide_display"
-                    />
-                {{ /unless }}
-                <div class="grid gap-2">
-                    {{ if !(view:fields_without_label | contains(type)) }}
-                        <s:partial:components.ui.form.instructions
-                            :instructions="instructions"
-                            :id="id"
-                        />
-                    {{ /if }}
-                    {{ field }}
-                    {{ if character_limit }}
-                        <s:partial:components.ui.form.char-counter
-                            model="form.{handle}"
-                            :character_limit="character_limit"
-                            id="{id}-character-limit"
-                        />
-                    {{ /if }}
-                    <s:partial:components.ui.form.error :handle="handle" :id="id" />
-                </div>
-            {{ /if }}
+            {{ field }}
         </div>
     </template>
 {{ /if }}
