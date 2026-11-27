@@ -1,0 +1,27 @@
+---
+id: ''
+name: ''
+rows: 5
+placeholder: ''
+character_limit: ''
+readonly: false
+has_instructions: false
+class: ''
+x_model: ''
+x_aria_invalid: ''
+x_change: ''
+---
+
+<textarea
+    {{ view:x_model | attribute:x-model }}
+    {{ view:id | attribute:id }}
+    {{ view:name | attribute:name }}
+    rows="{{ view:rows }}"
+    {{ view:class | attribute:class }}
+    {{ view:placeholder | attribute:placeholder }}
+    {{ view:character_limit | attribute:maxlength }}
+    {{ view:readonly ?= 'readonly' }}
+    {{ view:x_aria_invalid | attribute::aria-invalid }}
+    {{ include:components.ui.form.aria-describedby :id="view:id" :has_instructions="view:has_instructions" :character_limit="view:character_limit" :x_aria_invalid="view:x_aria_invalid" }}
+    {{ view:x_change | attribute:@change }}
+></textarea>

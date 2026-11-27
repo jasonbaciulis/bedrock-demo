@@ -7,12 +7,6 @@
                     name: '',
                     email: '',
                     message: '',
-                    validate() {
-                        return true
-                    },
-                    invalid() {
-                        return false
-                    },
                 },
             })
             window.heroDemoNewsletter = () => ({
@@ -21,12 +15,6 @@
                     frequency: 'weekly',
                     topics: [],
                     marketing: false,
-                    validate() {
-                        return true
-                    },
-                    invalid() {
-                        return false
-                    },
                 },
             })
             window.heroDemoPreferences = () => ({
@@ -34,23 +22,11 @@
                     theme: 'system',
                     language: 'en',
                     notifications: false,
-                    validate() {
-                        return true
-                    },
-                    invalid() {
-                        return false
-                    },
                 },
             })
             window.heroDemoSteps = () => ({
                 form: {
                     steps: 5000,
-                    validate() {
-                        return true
-                    },
-                    invalid() {
-                        return false
-                    },
                 },
             })
         </script>
@@ -85,11 +61,11 @@
                     <div class="card__content">
                         <div class="grid gap-3">
                             <s:partial:components.ui.form.label id="contact_name" display="Name" />
-                            <s:partial:components.ui.form.fields.text
-                                model="form.name"
-                                handle="contact_name"
+                            <s:include:components.ui.form.input
                                 id="contact_name"
+                                name="contact_name"
                                 placeholder="Your full name"
+                                x_model="form.name"
                             />
                         </div>
                         <div class="grid gap-3">
@@ -97,12 +73,13 @@
                                 id="contact_email"
                                 display="Email"
                             />
-                            <s:partial:components.ui.form.fields.text
-                                model="form.email"
-                                handle="contact_email"
+                            <s:include:components.ui.form.input
                                 id="contact_email"
+                                name="contact_email"
+                                type="email"
                                 autocomplete="email"
                                 placeholder="your@email.com"
+                                x_model="form.email"
                             />
                         </div>
                         <div class="grid gap-3">
@@ -110,12 +87,12 @@
                                 id="contact_message"
                                 display="Message"
                             />
-                            <s:partial:components.ui.form.fields.textarea
-                                model="form.message"
-                                handle="contact_message"
+                            <s:include:components.ui.form.textarea
                                 id="contact_message"
+                                name="contact_message"
                                 class="min-h-24"
                                 placeholder="Tell us about your project…"
+                                x_model="form.message"
                             />
                         </div>
                     </div>
@@ -140,12 +117,13 @@
                                 id="newsletter_email"
                                 display="Email Address"
                             />
-                            <s:partial:components.ui.form.fields.text
-                                model="form.email"
-                                handle="email"
+                            <s:include:components.ui.form.input
                                 id="newsletter_email"
+                                name="email"
+                                type="email"
                                 autocomplete="email"
                                 placeholder="your@email.com"
+                                x_model="form.email"
                             />
                         </div>
                         <div class="grid gap-3">
@@ -154,21 +132,21 @@
                                 display="Frequency"
                             />
                             {{ frequency_options = ['daily' => 'Daily updates', 'weekly' => 'Weekly digest', 'monthly' => 'Monthly newsletter'] }}
-                            <s:partial:components.ui.form.fields.select
-                                model="form.frequency"
-                                handle="frequency"
+                            <s:include:components.ui.form.select
                                 id="frequency"
+                                name="frequency"
                                 :options="frequency_options"
+                                x_model="form.frequency"
                             />
                         </div>
                         <div class="grid gap-3">
                             {{ topics_options = ['design' => 'Design tips', 'development' => 'Development news', 'marketing' => 'Marketing insights'] }}
-                            <s:partial:components.ui.form.fields.checkboxes
-                                model="form.topics"
-                                handle="topics"
+                            <s:include:components.ui.form.checkbox-group
                                 id="topics"
-                                display="Topics"
+                                name="topics"
+                                legend="Topics"
                                 :options="topics_options"
+                                x_model="form.topics"
                             />
                         </div>
                     </div>
@@ -188,10 +166,10 @@
                         <p class="card__description">Set your daily activity goal.</p>
                     </div>
                     <div class="card__content items-center">
-                        <s:partial:components.ui.form.fields.integer
-                            model="form.steps"
-                            handle="steps"
+                        <s:include:components.ui.form.number-input
                             id="steps"
+                            name="steps"
+                            x_model="form.steps"
                             :min="0"
                             :max="30000"
                             :step="100"
@@ -204,7 +182,7 @@
                             >
                                 Steps/day
                             </label>
-                        </s:partial:components.ui.form.fields.integer>
+                        </s:include:components.ui.form.number-input>
 
                         <div class="flex w-full items-end gap-2">
                             {{ bar_heights = ['h-16', 'h-12', 'h-8', 'h-6', 'h-4', 'h-8', 'h-10', 'h-12', 'h-14', 'h-16'] }}
@@ -234,31 +212,31 @@
                     <div class="card__content">
                         <div class="grid gap-3">
                             {{ theme_options = ['light' => 'Light mode', 'dark' => 'Dark mode', 'system' => 'System default'] }}
-                            <s:partial:components.ui.form.fields.radio
+                            <s:include:components.ui.form.radio-group
                                 id="theme"
-                                handle="theme"
-                                model="form.theme"
-                                display="Theme"
+                                name="theme"
+                                legend="Theme"
                                 :options="theme_options"
+                                x_model="form.theme"
                             />
                         </div>
                         <div class="grid gap-3">
                             <s:partial:components.ui.form.label id="language" display="Language" />
                             {{ languages = ['en' => 'English', 'es' => 'Spanish', 'fr' => 'French', 'de' => 'German', 'it' => 'Italian', 'pt' => 'Portuguese', 'ru' => 'Russian', 'zh' => 'Chinese', 'ja' => 'Japanese', 'ko' => 'Korean', 'ar' => 'Arabic'] }}
-                            <s:partial:components.ui.form.combobox
+                            <s:include:components.ui.form.combobox
                                 id="language"
-                                handle="language"
-                                model="form.language"
+                                name="language"
                                 placeholder="Select language…"
                                 :options="languages"
+                                x_model="form.language"
                             />
                         </div>
                         <div class="grid gap-3">
-                            <s:partial:components.ui.form.fields.toggle
-                                model="form.notifications"
-                                handle="notifications"
+                            <s:include:components.ui.form.switch
                                 id="notifications"
-                                inline_label="Notifications"
+                                name="notifications"
+                                label="Notifications"
+                                x_model="form.notifications"
                             />
                         </div>
                     </div>

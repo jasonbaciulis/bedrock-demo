@@ -4,11 +4,6 @@ success_message: 'Thank you for your submission.'
 submit_label: 'Submit'
 ---
 
-{{#
-    Field components live in ./fields instead of the published vendor folder from the docs, so that they
-    can be used outside a Statamic form: https://statamic.dev/tags/form-create#prerendered-field-html
-#}}
-
 {{ once }}
     {{ push:scripts }}
         <script src="/vendor/statamic/frontend/js/helpers.js" defer></script>

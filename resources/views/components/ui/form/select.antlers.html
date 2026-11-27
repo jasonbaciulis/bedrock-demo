@@ -1,0 +1,33 @@
+---
+id: ''
+name: ''
+options: ''
+placeholder: ''
+multiple: false
+has_instructions: false
+class: ''
+x_model: ''
+x_aria_invalid: ''
+x_change: ''
+---
+
+<select
+    {{ view:x_model | attribute:x-model }}
+    {{ if view:x_model }}
+        :class="{ 'text-muted-foreground': ! {{ view:x_model }} }"
+    {{ /if }}
+    {{ view:class | attribute:class }}
+    {{ view:id | attribute:id }}
+    name="{{ view:name }}{{ view:multiple ?= '[]' }}"
+    {{ view:multiple ?= 'multiple' }}
+    {{ view:x_aria_invalid | attribute::aria-invalid }}
+    {{ include:components.ui.form.aria-describedby :id="view:id" :has_instructions="view:has_instructions" :x_aria_invalid="view:x_aria_invalid" }}
+    {{ view:x_change | attribute:@change }}
+>
+    {{ unless view:multiple }}
+        <option value disabled selected>{{ view:placeholder ?: 'Select an option…' }}</option>
+    {{ /unless }}
+    {{ foreach:options as="option|label" }}
+        <option value="{{ option }}">{{ label ?? option }}</option>
+    {{ /foreach:options }}
+</select>

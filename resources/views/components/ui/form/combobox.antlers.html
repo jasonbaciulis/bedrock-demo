@@ -1,7 +1,13 @@
 ---
-model: ''
-placeholder: 'Select a value…'
+id: ''
+name: ''
+options: ''
+placeholder: ''
+has_instructions: false
 class: ''
+x_model: ''
+x_aria_invalid: ''
+x_change: ''
 ---
 
 {{ once }}
@@ -11,27 +17,29 @@ class: ''
 {{ /once }}
 {{# The form submits its Alpine model, not FormData, so the value is copied into the model. #}}
 <ui-combobox
-    name="{{ handle }}"
-    x-init="customElements.whenDefined('ui-combobox').then(() => ($el.value = {{ view:model }} || null))"
-    @valuechange="
-        {{ view:model }} = $event.detail.value
-        if ($event.detail.reason === 'item-press') form.validate('{{ handle }}')
-    "
+    {{ view:name | attribute:name }}
+    {{ if view:x_model }}
+        x-init="customElements.whenDefined('ui-combobox').then(() => ($el.value = {{ view:x_model }} || null))"
+        @valuechange="
+            {{ view:x_model }} = $event.detail.value;
+            {{ if view:x_change }}if ($event.detail.reason === 'item-press') {{ view:x_change }};{{ /if }}
+        "
+    {{ /if }}
     class="{{ ['block', view:class] | classes | collapse_whitespace }}"
 >
     <div
-        id="{{ id }}-group"
+        id="{{ view:id }}-group"
         class="border-input has-[input:focus-visible]:border-ring has-[input:focus-visible]:ring-ring/50 has-[input[aria-invalid=true]]:border-danger has-[input[aria-invalid=true]]:ring-danger/20 has-disabled:bg-input/50 relative flex h-8 w-full min-w-0 items-center rounded-lg border pe-1 transition-colors has-disabled:opacity-50 has-[input:focus-visible]:ring-3 has-[input[aria-invalid=true]]:ring-3"
     >
         <ui-combobox-input class="contents">
             <input
                 type="text"
-                id="{{ id }}"
-                placeholder="{{ view:placeholder }}"
+                {{ view:id | attribute:id }}
+                placeholder="{{ view:placeholder ?: 'Select a value…' }}"
                 autocomplete="off"
                 spellcheck="false"
-                :aria-invalid="form.invalid('{{ handle }}')"
-                {{ partial:components.ui.form.aria-describedby }}
+                {{ view:x_aria_invalid | attribute::aria-invalid }}
+                {{ include:components.ui.form.aria-describedby :id="view:id" :has_instructions="view:has_instructions" :x_aria_invalid="view:x_aria_invalid" }}
                 class="min-w-0 flex-1 rounded-none border-0 bg-transparent pe-1.5 shadow-none ring-0 focus:ring-0 focus-visible:ring-0 aria-invalid:ring-0"
             />
         </ui-combobox-input>
@@ -50,7 +58,7 @@ class: ''
 
     <ui-combobox-content
         hidden
-        anchor="#{{ id }}-group"
+        anchor="#{{ view:id }}-group"
         side-offset="6"
         class="bg-popover text-popover-foreground ring-foreground/10 transition-popover flex max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) flex-col overflow-hidden rounded-lg text-sm shadow-md ring-1 outline-hidden"
     >
@@ -66,10 +74,10 @@ class: ''
             {{ foreach:options as="option|label" }}
                 <ui-combobox-item
                     value="{{ option | entities }}"
-                    label="{{ label | entities }}"
+                    label="{{ (label ?? option) | entities }}"
                     class="data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-md py-1 ps-1.5 pe-8 outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50"
                 >
-                    {{ label | entities }}
+                    {{ (label ?? option) | entities }}
                     <ui-combobox-item-indicator
                         class="pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center"
                     >

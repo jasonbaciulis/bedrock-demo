@@ -1,16 +1,15 @@
-<input
-    id="{{ id }}"
+<s:include:components.ui.form.input
+    :id="id"
+    :name="name"
     type="email"
-    name="{{ name }}"
-    value="{{ value }}"
-    {{ if placeholder }}placeholder="{{ placeholder }}"{{ /if }}
-    {{ if character_limit }}maxlength="{{ character_limit }}"{{ /if }}
-    autocomplete="email"
-    {{ if js_driver }}{{ js_attributes }}{{ /if }}
-    {{ if validate|contains:required }}required{{ /if }}
-    {{ if error }}
-        aria-invalid="true" aria-describedby="{{ id }}-error"
-    {{ elseif instructions }}
-        aria-describedby="{{ id }}-instructions"
-    {{ /if }}
->
+    :autocomplete="autocomplete ?? 'email'"
+    :placeholder="placeholder"
+    :character_limit="character_limit"
+    :readonly="visibility === 'read_only'"
+    :prepend="prepend"
+    :append="append"
+    :has_instructions="instructions"
+    x_model="form.{handle}"
+    x_aria_invalid="form.invalid('{handle}')"
+    x_change="form.validate('{handle}')"
+/>

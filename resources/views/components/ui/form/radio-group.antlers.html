@@ -1,0 +1,44 @@
+---
+id: ''
+name: ''
+legend: ''
+instructions: ''
+options: ''
+class: ''
+x_model: ''
+x_aria_invalid: ''
+x_change: ''
+---
+
+<fieldset
+    {{ view:id | attribute:id }}
+    {{ view:class | attribute:class }}
+    {{ view:x_aria_invalid | attribute::aria-invalid }}
+    {{ include:components.ui.form.aria-describedby :id="view:id" :has_instructions="view:instructions" :x_aria_invalid="view:x_aria_invalid" }}
+>
+    <legend class="text-foreground block text-sm font-medium select-none">
+        {{ view:legend }}
+    </legend>
+    <s:partial:components.ui.form.instructions :instructions="view:instructions" :id="view:id" />
+    <div class="mt-3 space-y-4">
+        {{ foreach:options as="option|label" }}
+            <div class="flex items-center gap-3">
+                <input
+                    {{ view:x_model | attribute:x-model }}
+                    id="{{ view:id }}-{{ option | slugify }}-option"
+                    type="radio"
+                    name="{{ view:name }}"
+                    value="{{ option }}"
+                    {{ view:x_aria_invalid | attribute::aria-invalid }}
+                    {{ view:x_change | attribute:@change }}
+                />
+                <label
+                    for="{{ view:id }}-{{ option | slugify }}-option"
+                    class="text-foreground font-normal"
+                >
+                    {{ label ?? option }}
+                </label>
+            </div>
+        {{ /foreach:options }}
+    </div>
+</fieldset>

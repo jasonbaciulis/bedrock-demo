@@ -1,13 +1,9 @@
-<input
-    id="{{ id }}"
-    type="file"
-    name="{{ name }}{{ if max_files !== 1 }}[]{{ /if }}"
-    {{ if js_driver }}{{ js_attributes }}{{ /if }}
-    {{ if max_files !== 1 }}multiple{{ /if }}
-    {{ if validate|contains:required }}required{{ /if }}
-    {{ if error }}
-        aria-invalid="true" aria-describedby="{{ id }}-error"
-    {{ elseif instructions }}
-        aria-describedby="{{ id }}-instructions"
-    {{ /if }}
->
+<s:include:components.ui.form.file
+    :id="id"
+    :name="name"
+    :multiple="max_files !== 1"
+    :has_instructions="instructions"
+    x_model="form.{handle}"
+    x_aria_invalid="form.invalid('{handle}')"
+    x_change="form.validate('{handle}')"
+/>

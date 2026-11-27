@@ -1,16 +1,11 @@
-<textarea
-    id="{{ id }}"
-    name="{{ name }}"
-    rows="5"
-    {{ if placeholder }}placeholder="{{ placeholder }}"{{ /if }}
-    {{ if character_limit }}maxlength="{{ character_limit }}"{{ /if }}
-    {{ if js_driver }}{{ js_attributes }}{{ /if }}
-    {{ if validate|contains:required }}required{{ /if }}
-    {{ if error }}
-        aria-invalid="true" aria-describedby="{{ id }}-error"
-    {{ elseif instructions }}
-        aria-describedby="{{ id }}-instructions"
-    {{ /if }}
->
-    {{ value }}
-</textarea>
+<s:include:components.ui.form.textarea
+    :id="id"
+    :name="name"
+    :placeholder="placeholder"
+    :character_limit="character_limit"
+    :readonly="visibility === 'read_only'"
+    :has_instructions="instructions"
+    x_model="form.{handle}"
+    x_aria_invalid="form.invalid('{handle}')"
+    x_change="form.validate('{handle}')"
+/>

@@ -1,4 +1,6 @@
 <div>
-    <h2>{{ heading }}</h2>
-    <p>{{ subheading }}</p>
+    <h3 class="h3">{{ heading }}</h3>
+    {{ if subheading }}
+        <p class="text-muted-foreground text-base mt-2">{{ subheading }}</p>
+    {{ /if }}
 </div>

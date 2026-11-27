@@ -1,20 +1,10 @@
-<label>
-    <input type="hidden" name="{{ name }}" value="0">
-    <input
-        id="{{ id }}"
-        type="checkbox"
-        name="{{ name }}"
-        value="1"
-        {{ if js_driver }}{{ js_attributes }}{{ /if }}
-        {{ if value && value !== '0' }}checked{{ /if }}
-        {{ if validate|contains:required }}required{{ /if }}
-        {{ if error }}
-            aria-invalid="true" aria-describedby="{{ id }}-error"
-        {{ elseif instructions }}
-            aria-describedby="{{ id }}-instructions"
-        {{ /if }}
-    >
-    {{ if inline_label }}
-        {{ inline_label }}
-    {{ /if }}
-</label>
+<s:include:components.ui.form.switch
+    :id="id"
+    :name="name"
+    :label="inline_label ?: display"
+    :instructions="instructions"
+    :readonly="visibility === 'read_only'"
+    x_model="form.{handle}"
+    x_aria_invalid="form.invalid('{handle}')"
+    x_change="form.validate('{handle}')"
+/>

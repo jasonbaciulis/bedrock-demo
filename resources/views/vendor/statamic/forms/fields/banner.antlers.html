@@ -1,6 +1,6 @@
 <div>
     {{ if icon }}
-        {{ svg :src="icon" style="width: 30px; height: 30px" }}
+        <svg :src="icon" class="size-6" />
     {{ /if }}
     {{ content | markdown }}
 </div>

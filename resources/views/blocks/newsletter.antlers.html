@@ -50,13 +50,15 @@
                     display="Email"
                     hide_display="true"
                 />
-                <s:partial:components.ui.form.fields.text
+                <s:include:components.ui.form.input
                     id="{newsletter_id}-email"
-                    model="form.email"
-                    handle="email"
-                    input_type="email"
+                    name="email"
+                    type="email"
                     autocomplete="email"
                     :placeholder="newsletter:input_placeholder"
+                    x_model="form.email"
+                    x_aria_invalid="form.invalid('email')"
+                    x_change="form.validate('email')"
                 />
 
                 <s:partial:components.ui.button

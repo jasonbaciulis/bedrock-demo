@@ -1,3 +1,11 @@
+---
+id: ''
+has_instructions: false
+character_limit: ''
+x_aria_invalid: ''
+---
+
+{{# The IDs follow the instructions, char-counter and error components. The error ID is added only while its element exists. #}}
 {{# format-ignore-start #}}
-:aria-describedby="['{{ if instructions }}{{ id }}-instructions{{ /if }}', form.invalid('{{ handle }}') && '{{ id }}-error', '{{ if character_limit }}{{ id }}-character-limit{{ /if }}'].filter(Boolean).join(' ') || false"
+:aria-describedby="['{{ if view:has_instructions }}{{ view:id }}-instructions{{ /if }}', '{{ if view:character_limit }}{{ view:id }}-character-limit{{ /if }}', ({{ view:x_aria_invalid ?: 'false' }}) && '{{ view:id }}-error'].filter(Boolean).join(' ') || false"
 {{# format-ignore-end #}}
