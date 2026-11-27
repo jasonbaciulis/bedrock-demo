@@ -112,12 +112,12 @@ tabs:
                 - string
                 - 'max:255'
           -
-            handle: message
+            handle: details
             field:
               placeholder: 'Describe your project, needs, and timeline'
               character_limit: 500
               type: textarea
-              display: Message
+              display: Details
               instructions: 'Max 500 characters'
               validate:
                 - required

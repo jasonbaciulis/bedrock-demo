@@ -27,11 +27,11 @@ tabs:
                 - 'email:dns,rfc'
                 - 'max:255'
           -
-            handle: message
+            handle: details
             field:
               character_limit: 1000
               type: textarea
-              display: Message
+              display: Details
               validate:
                 - required
                 - string
