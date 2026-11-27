@@ -33,7 +33,6 @@ fields:
             -
               handle: email
               field:
-                autocomplete: email
                 type: email
                 display: Email
                 validate:
@@ -55,7 +54,6 @@ fields:
               handle: phone
               field:
                 placeholder: 'If you want us to call you'
-                autocomplete: tel
                 type: phone
                 display: Phone
                 validate:
