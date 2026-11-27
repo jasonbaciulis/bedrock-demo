@@ -1,5 +1,65 @@
 ---
 model: ''
+class: ''
+control_class: ''
+input_class: ''
 ---
 
-<s:partial:components.ui.form.fields.text :model="view:model" input_type="number" />
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/number-input.js" />
+    {{ /push:scripts }}
+{{ /once }}
+{{# The form submits its Alpine model, not FormData, so the value is copied into the model. #}}
+<ui-number-input
+    name="{{ handle }}"
+    {{ min | attribute:min }}
+    {{ max | attribute:max }}
+    {{ step | attribute:step }}
+    {{ default | attribute:default-value }}
+    {{ visibility === 'read_only' ?= 'read-only' }}
+    x-init="customElements.whenDefined('ui-number-input').then(() => ($el.value = [null, ''].includes({{ view:model }}) ? null : Number({{ view:model }})))"
+    @valuechange="{{ view:model }} = $event.detail.value"
+    @valuecommit="form.validate('{{ handle }}')"
+    class="{{ ['block', view:class] | classes | collapse_whitespace }}"
+>
+    <ui-number-input-group class="flex items-center gap-x-1">
+        <ui-number-input-decrement class="contents">
+            <s:partial:components.ui.button
+                as="button"
+                variant="outline"
+                size="icon-sm"
+                class="shrink-0 rounded-full"
+                aria_label="Decrease"
+            >
+                <s:svg src="heroicons/outline/minus" />
+            </s:partial:components.ui.button>
+        </ui-number-input-decrement>
+        <div
+            class="{{ ['grid justify-items-center', view:control_class] | classes | collapse_whitespace }}"
+        >
+            <ui-number-input-control class="contents">
+                <input
+                    type="text"
+                    id="{{ id }}"
+                    {{ placeholder | attribute:placeholder }}
+                    class="{{ ['w-20 text-center tabular-nums', view:input_class] | classes | collapse_whitespace }}"
+                    :aria-invalid="form.invalid('{{ handle }}')"
+                    {{ partial:components.ui.form.aria-describedby }}
+                />
+            </ui-number-input-control>
+            {{ slot }}
+        </div>
+        <ui-number-input-increment class="contents">
+            <s:partial:components.ui.button
+                as="button"
+                variant="outline"
+                size="icon-sm"
+                class="shrink-0 rounded-full"
+                aria_label="Increase"
+            >
+                <s:svg src="heroicons/outline/plus" />
+            </s:partial:components.ui.button>
+        </ui-number-input-increment>
+    </ui-number-input-group>
+</ui-number-input>

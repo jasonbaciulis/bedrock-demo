@@ -5,10 +5,10 @@ declare(strict_types=1);
 use Statamic\Facades\Antlers;
 use Statamic\View\State\StateManager;
 
-dataset('form field types', ['text', 'textarea', 'select', 'dictionary', 'checkboxes', 'radio', 'files', 'stepper', 'toggle']);
+dataset('form field types', ['text', 'textarea', 'select', 'dictionary', 'checkboxes', 'radio', 'files', 'integer', 'toggle']);
 
 afterEach(function (): void {
-    // A render outside a response leaves `{{ once }}` marked as done, so a later browser test would lose the stepper script.
+    // A render outside a response leaves `{{ once }}` marked as done, so a later browser test would lose the number input script.
     StateManager::resetState();
 });
 
