@@ -7,7 +7,13 @@ fields:
       sections:
         -
           display: 'Personal information'
+          collapsibleInteracted: true
           fields:
+            -
+              handle: personal_information
+              field:
+                type: heading
+                display: 'Personal information'
             -
               handle: first_name
               field:
@@ -33,6 +39,7 @@ fields:
             -
               handle: email
               field:
+                autocomplete: email
                 type: email
                 display: Email
                 validate:
@@ -54,6 +61,7 @@ fields:
               handle: phone
               field:
                 placeholder: 'If you want us to call you'
+                autocomplete: tel
                 type: phone
                 display: Phone
                 validate:
@@ -62,7 +70,13 @@ fields:
                   - 'max:255'
         -
           display: 'Project information'
+          collapsibleInteracted: true
           fields:
+            -
+              handle: project_information
+              field:
+                type: heading
+                display: 'Project information'
             -
               handle: services
               field:
@@ -124,7 +138,13 @@ fields:
                   - 'max:500'
         -
           display: 'Additional details'
+          collapsibleInteracted: true
           fields:
+            -
+              handle: heading
+              field:
+                type: heading
+                display: 'Additional details'
             -
               handle: timezone
               field:
@@ -179,7 +199,6 @@ fields:
                 type: dropdown
                 display: 'How did you hear about us?'
                 width: 50
-                searchable: false
                 instructions: 'Select Referral for conditional field demo.'
             -
               handle: referrer
