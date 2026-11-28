@@ -66,13 +66,20 @@ x_change: ''
         <ui-combobox-list
             class="block max-h-72 min-h-0 scroll-py-1 overflow-y-auto overscroll-contain p-1"
         >
-            {{ foreach:options as="option|label" }}
+            {{# options is a `value => label` map, or a list of arrays with `value`, `label` and any extra keys for slot:item. #}}
+            {{ foreach:options as="key|option" }}
+                {{ option_value = option:value ?? key }}
+                {{ option_label = option:label ?? option }}
                 <ui-combobox-item
-                    value="{{ option | entities }}"
-                    label="{{ (label ?? option) | entities }}"
+                    value="{{ option_value | entities }}"
+                    label="{{ option_label | entities }}"
                     class="data-highlighted:bg-accent data-highlighted:text-accent-foreground relative flex w-full cursor-default items-center gap-2 rounded-md py-1 ps-1.5 pe-8 outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50"
                 >
-                    {{ (label ?? option) | entities }}
+                    {{ if slot:item }}
+                        {{ slot:item :value="option_value" :label="option_label" :item="option" }}
+                    {{ else }}
+                        {{ option_label | entities }}
+                    {{ /if }}
                     <ui-combobox-item-indicator
                         class="pointer-events-none absolute inset-e-2 flex size-4 items-center justify-center"
                     >

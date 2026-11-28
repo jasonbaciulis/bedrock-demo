@@ -6,6 +6,7 @@
                 form: {
                     name: '',
                     email: '',
+                    contact_person: '',
                     message: '',
                 },
             })
@@ -81,6 +82,40 @@
                                 placeholder="your@email.com"
                                 x_model="form.email"
                             />
+                        </div>
+                        <div class="grid gap-3">
+                            <s:partial:components.ui.form.label
+                                id="contact_person"
+                                display="Contact person"
+                            />
+                            {{ contact_people = [
+                                ['value' => 'olivia', 'label' => 'Olivia Martin', 'role' => 'Sales', 'initials' => 'OM'],
+                                ['value' => 'jackson', 'label' => 'Jackson Lee', 'role' => 'Support', 'initials' => 'JL'],
+                                ['value' => 'isabella', 'label' => 'Isabella Nguyen', 'role' => 'Design', 'initials' => 'IN'],
+                                ['value' => 'william', 'label' => 'William Kim', 'role' => 'Engineering', 'initials' => 'WK'],
+                            ] }}
+                            <s:include:components.ui.form.combobox
+                                id="contact_person"
+                                name="contact_person"
+                                placeholder="Select a person…"
+                                :options="contact_people"
+                                x_model="form.contact_person"
+                            >
+                                <s:slot:item>
+                                    <span
+                                        aria-hidden="true"
+                                        class="bg-muted text-muted-foreground flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-medium"
+                                    >
+                                        {{ item:initials }}
+                                    </span>
+                                    <span class="grid">
+                                        <span>{{ label | entities }}</span>
+                                        <span class="text-muted-foreground text-xs">
+                                            {{ item:role | entities }}
+                                        </span>
+                                    </span>
+                                </s:slot:item>
+                            </s:include:components.ui.form.combobox>
                         </div>
                         <div class="grid gap-3">
                             <s:partial:components.ui.form.label
