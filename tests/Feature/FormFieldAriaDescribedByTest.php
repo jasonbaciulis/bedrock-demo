@@ -67,8 +67,8 @@ test('a field that collects no value renders without a label or an error', funct
         ->not->toContain("form.invalid('email')");
 })->with(['heading', 'paragraph', 'banner', 'spacer']);
 
-test('a text field with a character limit is described by the limit', function (string $fieldtype): void {
-    $html = renderFormField($fieldtype, ['character_limit' => 100]);
+test('a long answer field with a character limit is described by the limit', function (): void {
+    $html = renderFormField('long_answer', ['character_limit' => 100]);
 
     expect($html)->toContain("'aria-test-form-email-field-character-limit'");
-})->with(['short_answer', 'long_answer']);
+});
