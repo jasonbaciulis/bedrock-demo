@@ -21,7 +21,7 @@
         "alpinejs": "^3.17.5",
         "chokidar": "^6.0.0",
         "concurrently": "^10.0.7",
-        "eslint": "^10.15.0",
+        "eslint": "^10.16.0",
         "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-unicorn": "^80.0.0",
         "globals": "^17.14.0",

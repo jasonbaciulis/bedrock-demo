@@ -15,7 +15,7 @@
         "laravel/horizon": "^5.52",
         "laravel/tinker": "^3.2.0",
         "nunomaduro/essentials": "^1.2",
-        "statamic/cms": "^6.44.0",
+        "statamic/cms": "^6.44.1",
         "statamic/seo-pro": "^7.16.0",
         "statamic/ssg": "^4.2.2"
     },
