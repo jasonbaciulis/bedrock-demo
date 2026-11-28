@@ -13,11 +13,16 @@ x_change: ''
         <s:vite src="resources/js/components/checkbox.js" />
     {{ /push:scripts }}
 {{ /once }}
+{{#
+    x-model can't work because the input events come from the child checkboxes and carry their values.
+    The spread makes x-effect also track changes inside the array, such as push().
+#}}
 <ui-checkbox-group
     {{ view:id | attribute:id }}
     name="{{ view:name }}[]"
     {{ view:default_value | attribute:default-value }}
     {{ if view:x_model }}
+        x-effect="$el.value = [...{{ view:x_model }}]"
         @valuechange="{{ view:x_model }} = $event.detail.value"
     {{ /if }}
     {{ view:x_change | attribute:@change }}
