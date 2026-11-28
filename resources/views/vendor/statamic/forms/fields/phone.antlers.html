@@ -4,16 +4,21 @@
         {{ if instructions }}
             <s:partial:components.ui.form.instructions :instructions="instructions" />
         {{ /if }}
-        <s:include:components.ui.form.input
-            :id="id"
-            :name="name"
-            type="tel"
-            :autocomplete="autocomplete ?? 'tel'"
-            :placeholder="placeholder"
-            :readonly="visibility === 'read_only'"
-            x_model="form.{handle}"
-            x_change="form.validate('{handle}')"
-        />
+        <s:partial:components.ui.form.input-group>
+            <s:partial:components.ui.form.input-group-addon>
+                <s:svg src="heroicons/outline/phone" />
+            </s:partial:components.ui.form.input-group-addon>
+            <s:include:components.ui.form.input
+                :id="id"
+                :name="name"
+                type="tel"
+                :autocomplete="autocomplete ?? 'tel'"
+                :placeholder="placeholder"
+                :readonly="visibility === 'read_only'"
+                x_model="form.{handle}"
+                x_change="form.validate('{handle}')"
+            />
+        </s:partial:components.ui.form.input-group>
         <s:partial:components.ui.form.error :handle="handle" />
     </div>
 </s:partial:components.ui.form.field>
