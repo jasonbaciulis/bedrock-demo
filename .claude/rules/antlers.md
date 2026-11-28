@@ -119,3 +119,44 @@ Also, check `resources/css/components` for reusable CSS classes, and `resources/
 - Pass extra icons or `sr-only` text in the slot. Pass Alpine bindings with the `x_*` props (`x_click`, `x_aria_expanded`, `x_ref`, …) and other attributes with `{{ slot:attributes }}`.
 - Write raw `.btn` classes only when the component cannot output the element. Tell the user in your report when you do this.
 - Exception: an element that uses only the base `.btn` class, with no variant or size, can be a plain `<button>` or `<a>`. The component adds no styling to it.
+
+### Use `include` with scoped slots to change the items of a component
+
+When a component loops over items and a caller needs different markup for each item, do not copy the component. Give it a scoped slot, and call it with `include`.
+
+- Use `include`, not `partial`. The `partial` tag renders its slot before the partial, so the partial cannot send data into the slot. An `include` slot renders when the view outputs it, with the parameters that the view gives.
+- The component keeps the loop and the behaviour (root element, `x-model`, ids, scripts). It sends the item data with `{{ slot :name="value" }}`.
+- Keep the default item markup in the `{{ else }}` branch, so that callers without a slot do not change.
+- Put the shared part of each item in its own include, for example `components.ui.form.radio`. Use it in the default markup and in the slots.
+- An include is isolated. The view gets only its parameters and its view-matter. The slot content gets the variables of the caller and the slot parameters. A slot parameter replaces a caller variable that has the same name.
+
+Component (`components/ui/form/radio-group.antlers.html`):
+
+```antlers
+<ui-radio-group {{ view:class | attribute:class }} ...>
+    {{ foreach:options as="value|option" }}
+        {{ if slot }}
+            {{ slot :value="value" :option="option" id="{view:id}-{value | slugify}-option" /}}
+        {{ else }}
+            <label class="flex items-center gap-3">
+                <s:include:components.ui.form.radio id="{view:id}-{value | slugify}-option" :value="value" />
+                {{ option ?? value }}
+            </label>
+        {{ /if }}
+    {{ /foreach:options }}
+</ui-radio-group>
+```
+
+Caller (`components/ui/form/image-choice.antlers.html`):
+
+```antlers
+<s:include:components.ui.form.radio-group :options="view:options | key_by('key')" class="grid gap-3">
+    <label class="rounded-xl border p-2">
+        <img src="{{ option:image }}" alt="" />
+        {{ option:label }}
+        <s:include:components.ui.form.radio :id="id" :value="value" />
+    </label>
+</s:include:components.ui.form.radio-group>
+```
+
+When a caller must change layout classes (for example `gap-*` or `grid-cols-*`), put the default classes in the `class` prop of the view-matter (`class: 'grid gap-4'`). Do not merge them with `classes`, because the caller cannot remove a default class.
