@@ -6,13 +6,10 @@
  * without live server-side validation.
  */
 function createForm(Alpine, method, url, inputs) {
-    const sanitizedInputs = structuredClone(inputs)
-    for (const key of Object.keys(sanitizedInputs)) {
-        if (sanitizedInputs[key] === null) sanitizedInputs[key] = ''
-    }
+    const initialInputs = structuredClone(inputs)
 
     return Alpine.reactive({
-        ...sanitizedInputs,
+        ...initialInputs,
 
         processing: false,
         errors: {},
@@ -31,7 +28,7 @@ function createForm(Alpine, method, url, inputs) {
         },
 
         reset() {
-            Object.assign(this, structuredClone(sanitizedInputs))
+            Object.assign(this, structuredClone(initialInputs))
             this.errors = {}
         },
 

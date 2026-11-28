@@ -21,7 +21,7 @@ x_change: ''
         <s:vite src="resources/js/components/number-input.js" />
     {{ /push:scripts }}
 {{ /once }}
-{{# The form submits its Alpine model, not FormData, so the value is copied into the model. #}}
+{{# .self skips the inner text input's bubbling events, which carry the typed string, not the number. #}}
 <ui-number-input
     {{ view:name | attribute:name }}
     {{ view:min | attribute:min }}
@@ -29,10 +29,7 @@ x_change: ''
     {{ view:step | attribute:step }}
     {{ view:default_value | attribute:default-value }}
     {{ view:readonly ?= 'read-only' }}
-    {{ if view:x_model }}
-        x-init="customElements.whenDefined('ui-number-input').then(() => ($el.value = [null, ''].includes({{ view:x_model }}) ? null : Number({{ view:x_model }})))"
-        @valuechange="{{ view:x_model }} = $event.detail.value"
-    {{ /if }}
+    {{ view:x_model | attribute:x-model.self }}
     {{ view:x_change | attribute:@valuecommit }}
     class="{{ ['block', view:class] | classes | collapse_whitespace }}"
 >

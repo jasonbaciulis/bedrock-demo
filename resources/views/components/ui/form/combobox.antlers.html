@@ -15,16 +15,11 @@ x_change: ''
         <s:vite src="resources/js/components/combobox.js" />
     {{ /push:scripts }}
 {{ /once }}
-{{# The form submits its Alpine model, not FormData, so the value is copied into the model. #}}
+{{# .self skips the inner text input's bubbling events, which carry the search text, not the value. #}}
 <ui-combobox
     {{ view:name | attribute:name }}
-    {{ if view:x_model }}
-        x-init="customElements.whenDefined('ui-combobox').then(() => ($el.value = {{ view:x_model }} || null))"
-        @valuechange="
-            {{ view:x_model }} = $event.detail.value;
-            {{ if view:x_change }}if ($event.detail.reason === 'item-press') {{ view:x_change }};{{ /if }}
-        "
-    {{ /if }}
+    {{ view:x_model | attribute:x-model.self }}
+    {{ view:x_change | attribute:@change.self }}
     class="{{ ['block', view:class] | classes | collapse_whitespace }}"
 >
     <div

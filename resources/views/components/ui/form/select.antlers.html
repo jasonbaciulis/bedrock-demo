@@ -11,8 +11,9 @@ x_aria_invalid: ''
 x_change: ''
 ---
 
+{{# With a null model, x-model selects no option and the browser falls back to the first enabled one. .fill takes the placeholder's '' instead. #}}
 <select
-    {{ view:x_model | attribute:x-model }}
+    {{ view:x_model | attribute:x-model.fill }}
     {{ if view:x_model }}
         :class="{ 'text-muted-foreground': ! {{ view:x_model }} }"
     {{ /if }}
