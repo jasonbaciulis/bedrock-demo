@@ -3,7 +3,7 @@ id: ''
 name: ''
 options: ''
 default_value: ''
-class: ''
+class: 'grid gap-4'
 x_model: ''
 x_change: ''
 ---
@@ -15,7 +15,8 @@ x_change: ''
 {{ /once }}
 {{#
     x-model can't work because the input events come from the child checkboxes and carry their values.
-    The spread makes x-effect also track changes inside the array, such as push().
+    The spread makes x-effect also track changes inside the array, such as push(). A slot replaces the
+    markup of each option. It receives value, option and id.
 #}}
 <ui-checkbox-group
     {{ view:id | attribute:id }}
@@ -26,20 +27,19 @@ x_change: ''
         @valuechange="{{ view:x_model }} = $event.detail.value"
     {{ /if }}
     {{ view:x_change | attribute:@change }}
-    class="{{ ['grid gap-4', view:class] | classes | collapse_whitespace }}"
+    {{ view:class | attribute:class }}
 >
-    {{ foreach:options as="option|label" }}
-        <label class="text-foreground flex items-center gap-3 font-normal">
-            <ui-checkbox
-                id="{{ view:id }}-{{ option | slugify }}-option"
-                value="{{ option }}"
-                class="border-input data-checked:border-primary data-checked:bg-primary text-primary-foreground focus-visible:border-ring focus-visible:ring-ring/50 in-data-invalid:border-danger flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-sm border shadow-xs transition-shadow outline-none focus-visible:ring-3 data-disabled:cursor-not-allowed data-disabled:opacity-50"
-            >
-                <ui-checkbox-indicator>
-                    <s:svg src="heroicons/outline/check" class="size-3.5" />
-                </ui-checkbox-indicator>
-            </ui-checkbox>
-            {{ label ?? option }}
-        </label>
+    {{ foreach:options as="value|option" }}
+        {{ if slot }}
+            {{ slot :value="value" :option="option" id="{view:id}-{value | slugify}-option" /}}
+        {{ else }}
+            <label class="text-foreground flex items-center gap-3 font-normal">
+                <s:include:components.ui.form.checkbox
+                    id="{view:id}-{value | slugify}-option"
+                    :value="value"
+                />
+                {{ option ?? value }}
+            </label>
+        {{ /if }}
     {{ /foreach:options }}
 </ui-checkbox-group>
