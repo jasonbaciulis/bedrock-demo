@@ -6,8 +6,6 @@ placeholder: ''
 autocomplete: ''
 character_limit: ''
 readonly: false
-prepend: ''
-append: ''
 has_instructions: false
 class: ''
 x_model: ''
@@ -15,30 +13,17 @@ x_aria_invalid: ''
 x_change: ''
 ---
 
-{{ input_class = ['ps-10' => view:prepend, 'pe-10' => view:append, view:class] | classes }}
-<div class="relative w-full">
-    {{ if view:prepend }}
-        <div class="pointer-events-none absolute inset-y-0 inset-s-0 flex items-center ps-5">
-            <span class="text-muted-foreground text-sm">{{ view:prepend }}</span>
-        </div>
-    {{ /if }}
-    <input
-        {{ view:x_model | attribute:x-model }}
-        {{ view:id | attribute:id }}
-        {{ view:name | attribute:name }}
-        type="{{ view:type }}"
-        {{ input_class | attribute:class }}
-        {{ view:placeholder | attribute:placeholder }}
-        {{ view:character_limit | attribute:maxlength }}
-        {{ view:autocomplete | attribute:autocomplete }}
-        {{ view:readonly ?= 'readonly' }}
-        {{ view:x_aria_invalid | attribute::aria-invalid }}
-        {{ include:components.ui.form.aria-describedby :id="view:id" :has_instructions="view:has_instructions" :character_limit="view:character_limit" :x_aria_invalid="view:x_aria_invalid" }}
-        {{ view:x_change | attribute:@change }}
-    />
-    {{ if view:append }}
-        <div class="pointer-events-none absolute inset-y-0 inset-e-0 flex items-center pe-5">
-            <span class="text-muted-foreground text-sm">{{ view:append }}</span>
-        </div>
-    {{ /if }}
-</div>
+<input
+    {{ view:x_model | attribute:x-model }}
+    {{ view:id | attribute:id }}
+    {{ view:name | attribute:name }}
+    type="{{ view:type }}"
+    {{ view:class | attribute:class }}
+    {{ view:placeholder | attribute:placeholder }}
+    {{ view:character_limit | attribute:maxlength }}
+    {{ view:autocomplete | attribute:autocomplete }}
+    {{ view:readonly ?= 'readonly' }}
+    {{ view:x_aria_invalid | attribute::aria-invalid }}
+    {{ include:components.ui.form.aria-describedby :id="view:id" :has_instructions="view:has_instructions" :character_limit="view:character_limit" :x_aria_invalid="view:x_aria_invalid" }}
+    {{ view:x_change | attribute:@change }}
+/>
