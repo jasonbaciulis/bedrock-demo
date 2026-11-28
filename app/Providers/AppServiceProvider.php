@@ -41,6 +41,6 @@ final class AppServiceProvider extends ServiceProvider
      */
     private function coreConfigField(string $fieldtype, string $handle): array
     {
-        return app($fieldtype)->configFields()->get($handle)->config();
+        return resolve($fieldtype)->configFields()->get($handle)->config();
     }
 }
