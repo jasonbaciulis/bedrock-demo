@@ -3,6 +3,7 @@ fields:
   pages:
     -
       id: main
+      button_label: 'Submit this form'
       show_previous_button: false
       sections:
         -
@@ -213,6 +214,89 @@ fields:
                 if:
                   referral_source: 'equals referral'
                 placeholder: "We'd love to know who was so kind"
+            -
+              handle: new_fields
+              field:
+                type: banner
+                display: 'New fields'
+                content: 'Notice banner'
+            -
+              handle: star_rating
+              field:
+                type: star_rating
+                display: 'Star Rating'
+                allow_half_stars: true
+            -
+              handle: paragraph
+              field:
+                type: paragraph
+                display: Paragraph
+                text: 'The late afternoon light slanted through the tall windows of the old library, catching drifting specks of dust and turning them into tiny flecks of gold.'
+            -
+              handle: date_picker
+              field:
+                type: date_picker
+                display: 'Date Picker'
+            -
+              handle: time_picker
+              field:
+                type: time_picker
+                display: 'Time Picker'
+            -
+              handle: opinion_scale
+              field:
+                type: opinion_scale
+                display: 'Opinion Scale'
+            -
+              handle: ranking
+              field:
+                type: ranking
+                display: Ranking
+                options:
+                  -
+                    key: first
+                    value: First
+                  -
+                    key: second
+                    value: Second
+                  -
+                    key: third
+                    value: Third
+            -
+              handle: image_choice
+              field:
+                type: image_choice
+                display: 'Image Choice'
+                options:
+                  -
+                    id: qJ7sCWFVsY2nZ1G_McN0d
+                    key: first
+                    label: First
+                    image: images/blake-wisz--jjg90oanwi-unsplash.jpg
+                  -
+                    id: hFgSQTX0xXN8tLAXrCUYf
+                    key: second
+                    label: Second
+                    image: images/campaign-creators-pypeceajezy-unsplash.jpg
+                  -
+                    id: T69EJGyfjTcU0RL-DYOg0
+                    key: third
+                    label: Third
+                    image: images/dmitry-novikov-49gi04retc4-unsplash.jpg
+            -
+              handle: percent
+              field:
+                type: number
+                display: Percent
+                instructions: Number
+                min: 1
+                max: 100
+            -
+              handle: currency
+              field:
+                type: currency
+                display: Currency
+                currency: USD
             -
               handle: consent
               field:
