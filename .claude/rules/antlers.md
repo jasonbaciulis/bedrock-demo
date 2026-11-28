@@ -59,6 +59,15 @@ class: ''
 </div>
 ```
 
+### Pass static booleans without a colon
+
+Antlers turns the strings `"true"` and `"false"` into booleans. A literal boolean in a bound parameter does not work: `:multiple="true"` arrives as `false`. Use `:` only with a variable or an expression.
+
+```antlers
+<s:include:components.ui.form.select multiple="true" />
+<s:include:components.ui.form.select :multiple="multiple" />
+```
+
 ### Use modifiers for formatting
 
 Example:
