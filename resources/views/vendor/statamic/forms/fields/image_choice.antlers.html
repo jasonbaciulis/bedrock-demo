@@ -17,9 +17,13 @@
             {{ elseif instructions }}
                 aria-describedby="{{ id }}-instructions"
             {{ /if }}
-        >
-        <img src="{{ image }}" alt="{{ label ?? key }}" style="max-width: 200px; display: block;">
+        />
+        <img
+            src="{{ image }}"
+            alt="{{ label ?? key }}"
+            style="max-width: 200px; display: block"
+        />
         {{ label ?? key }}
     </label>
-    <br>
+    <br />
 {{ /options }}

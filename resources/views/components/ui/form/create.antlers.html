@@ -39,7 +39,7 @@ submit_label: 'Submit'
 
         <div class="divide-border space-y-12 divide-y">
             {{ sections }}
-                <div class="grid gap-x-8 gap-y-6 md:grid-cols-12 {{ !last ?= 'pb-12' }}">
+                <div class="{{ !last ?= 'pb-12' }} grid gap-x-8 gap-y-6 md:grid-cols-12">
                     {{ fields }}
                         <s:partial:components.ui.form.field />
                     {{ /fields }}

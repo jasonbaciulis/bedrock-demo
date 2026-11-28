@@ -1,6 +1,5 @@
 {{ foreach:scale_values as="scale_value" }}
     {{ middle_index = "{{ total_results | subtract:1 | divide:2 | floor }}" }}
-
     <label>
         <input
             id="{{ id }}-{{ scale_value }}-option"
@@ -15,14 +14,11 @@
             {{ elseif instructions }}
                 aria-describedby="{{ id }}-instructions"
             {{ /if }}
-        >
+        />
         {{ scale_value }}
-        {{ if first && low_label }}
-            - {{ low_label }}
+        {{ if first && low_label }}- {{ low_label }}
         {{ elseif index == middle_index && middle_label }}
             - {{ middle_label }}
-        {{ elseif last && high_label }}
-            - {{ high_label }}
-        {{ /if }}
+        {{ elseif last && high_label }}- {{ high_label }}{{ /if }}
     </label>
 {{ /foreach:scale_values }}

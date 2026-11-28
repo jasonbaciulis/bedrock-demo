@@ -5,9 +5,9 @@ character_limit: ''
 x_aria_invalid: ''
 ---
 
+{{# format-ignore-start #}}
 {{# The IDs follow the instructions, char-counter and error components. The error ID is added only while its element exists. #}}
 {{ if view:has_instructions || view:character_limit || view:x_aria_invalid }}
-{{# format-ignore-start #}}
 :aria-describedby="['{{ if view:has_instructions }}{{ view:id }}-instructions{{ /if }}', '{{ if view:character_limit }}{{ view:id }}-character-limit{{ /if }}', ({{ view:x_aria_invalid ?: 'false' }}) && '{{ view:id }}-error'].filter(Boolean).join(' ') || false"
-{{# format-ignore-end #}}
 {{ /if }}
+{{# format-ignore-end #}}

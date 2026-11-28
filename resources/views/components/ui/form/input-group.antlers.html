@@ -17,10 +17,18 @@ class: ''
     ] | classes | collapse_whitespace }}"
 >
     {{ if view:prepend }}
-        <span class="text-muted-foreground flex items-center gap-2 text-sm font-medium select-none ps-2.5">{{ view:prepend }}</span>
+        <span
+            class="text-muted-foreground flex items-center gap-2 ps-2.5 text-sm font-medium select-none"
+        >
+            {{ view:prepend }}
+        </span>
     {{ /if }}
     {{ slot }}
     {{ if view:append }}
-        <span class="text-muted-foreground flex items-center gap-2 text-sm font-medium select-none pe-2.5">{{ view:append }}</span>
+        <span
+            class="text-muted-foreground flex items-center gap-2 pe-2.5 text-sm font-medium select-none"
+        >
+            {{ view:append }}
+        </span>
     {{ /if }}
 </div>

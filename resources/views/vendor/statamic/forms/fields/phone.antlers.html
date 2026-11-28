@@ -1,8 +1,4 @@
-<s:partial:components.ui.form.label
-    :display="display"
-    :id="id"
-    :hide_display="hide_display"
-/>
+<s:partial:components.ui.form.label :display="display" :id="id" :hide_display="hide_display" />
 <div class="grid gap-2">
     <s:partial:components.ui.form.instructions :instructions="instructions" :id="id" />
     <s:include:components.ui.form.input
@@ -12,8 +8,6 @@
         :autocomplete="autocomplete ?? 'tel'"
         :placeholder="placeholder"
         :readonly="visibility === 'read_only'"
-        :prepend="prepend"
-        :append="append"
         :has_instructions="instructions"
         x_model="form.{handle}"
         x_aria_invalid="form.invalid('{handle}')"
