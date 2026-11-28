@@ -384,12 +384,26 @@
                             </div>
                             <s:partial:components.ui.form.field class="grid gap-2">
                                 <s:partial:components.ui.form.label display="Link" />
-                                <input
-                                    type="text"
-                                    id="share-link"
-                                    readonly
-                                    value="https://bedrock.remarkable.dev"
-                                />
+                                <s:partial:components.ui.form.input-group>
+                                    <input
+                                        type="text"
+                                        id="share-link"
+                                        x-ref="link"
+                                        readonly
+                                        value="https://bedrock.remarkable.dev"
+                                    />
+                                    <s:partial:components.ui.form.input-group-addon>
+                                        <s:partial:components.ui.button
+                                            as="button"
+                                            variant="ghost"
+                                            size="icon-xs"
+                                            aria_label="Copy link"
+                                            x_click="navigator.clipboard.writeText($refs.link.value).then(() => $toast.success('Link copied'))"
+                                        >
+                                            <s:svg src="heroicons/outline/clipboard-document" />
+                                        </s:partial:components.ui.button>
+                                    </s:partial:components.ui.form.input-group-addon>
+                                </s:partial:components.ui.form.input-group>
                             </s:partial:components.ui.form.field>
                         </s:partial:components.ui.popover.content>
                     </s:partial:components.ui.popover.popover>

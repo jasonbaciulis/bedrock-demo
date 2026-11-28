@@ -4,7 +4,10 @@
         {{ if instructions }}
             <s:partial:components.ui.form.instructions :instructions="instructions" />
         {{ /if }}
-        <s:partial:components.ui.form.input-group :prepend="currency_symbol">
+        <s:partial:components.ui.form.input-group>
+            <s:partial:components.ui.form.input-group-addon>
+                {{ currency_symbol }}
+            </s:partial:components.ui.form.input-group-addon>
             <s:include:components.ui.form.input
                 :id="id"
                 :name="name"
