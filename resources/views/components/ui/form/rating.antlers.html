@@ -1,0 +1,56 @@
+---
+id: ''
+name: ''
+max: 5
+half_stars: false
+readonly: false
+has_instructions: false
+class: ''
+x_model: ''
+x_aria_invalid: ''
+x_change: ''
+---
+
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/rating.js" />
+    {{ /push:scripts }}
+{{ /once }}
+{{# The form submits its Alpine model, not FormData, so the value is copied into the model. #}}
+<ui-rating
+    {{ view:id | attribute:id }}
+    {{ view:name | attribute:name }}
+    {{ view:max | attribute:max }}
+    {{ view:half_stars ?= 'step="0.5"' }}
+    {{ view:readonly ?= 'read-only' }}
+    {{ if view:id }}aria-labelledby="{{ view:id }}-label"{{ /if }}
+    {{ if view:x_model }}
+        x-init="customElements.whenDefined('ui-rating').then(() => ($el.value = [null, ''].includes({{ view:x_model }}) ? null : Number({{ view:x_model }})))"
+        @valuechange="
+            {{ view:x_model }} = $event.detail.value;
+            {{ if view:x_change }}if ($event.detail.reason !== 'reset') {{ view:x_change }};{{ /if }}
+        "
+    {{ /if }}
+    {{ view:x_aria_invalid | attribute::aria-invalid }}
+    {{ include:components.ui.form.aria-describedby :id="view:id" :has_instructions="view:has_instructions" :x_aria_invalid="view:x_aria_invalid" }}
+    class="{{ ['flex flex-wrap gap-1 data-disabled:opacity-50', view:class] | classes | collapse_whitespace }}"
+>
+    <template>
+        <ui-rating-item
+            class="{{ ['relative block cursor-pointer data-disabled:cursor-not-allowed data-readonly:cursor-default', 'size-6 **:data-[slot=rating-radio]:after:absolute **:data-[slot=rating-radio]:after:-inset-y-0.5', '**:data-[slot=rating-radio]:after:-inset-x-0.5' => !view:half_stars, '**:data-[slot=rating-radio]:after:inset-x-0' => view:half_stars] | classes | collapse_whitespace }}"
+        >
+            <s:svg
+                src="heroicons/outline/star"
+                class="text-muted-foreground pointer-events-none absolute inset-0 size-full"
+            />
+            <span
+                class="pointer-events-none absolute inset-y-0 inset-s-0 w-[calc(var(--rating-fill)*100%)] overflow-hidden"
+            >
+                <s:svg
+                    src="heroicons/solid/star"
+                    class="text-primary absolute inset-y-0 inset-s-0 aspect-square h-full w-auto max-w-none"
+                />
+            </span>
+        </ui-rating-item>
+    </template>
+</ui-rating>

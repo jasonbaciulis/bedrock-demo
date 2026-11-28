@@ -8,7 +8,7 @@ use Statamic\View\State\StateManager;
 
 dataset('form fieldtypes', [
     'short_answer', 'name', 'email', 'phone', 'website', 'long_answer', 'number',
-    'dropdown', 'dictionary', 'checkboxes', 'multi_choice', 'yes_no', 'upload', 'toggle',
+    'dropdown', 'dictionary', 'checkboxes', 'multi_choice', 'yes_no', 'upload', 'toggle', 'star_rating',
 ]);
 
 afterEach(function (): void {
