@@ -13,7 +13,7 @@ document.addEventListener('alpine:init', () => {
             this.form = this.$form(
                 'post',
                 this.$refs.form.action,
-                JSON.parse(this.$refs.form.getAttribute('x-data'))
+                JSON.parse(this.$refs.form.getAttribute('x-data')).form
             )
 
             this.$refs.form.addEventListener('submit', event => {
