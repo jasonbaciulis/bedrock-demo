@@ -26,6 +26,7 @@ fields:
                   - required
                   - string
                   - 'max:255'
+                placeholder: 'Enter your first name'
             -
               handle: last_name
               field:
@@ -37,6 +38,7 @@ fields:
                   - required
                   - string
                   - 'max:255'
+                placeholder: 'Enter your last name'
             -
               handle: email
               field:
@@ -48,6 +50,7 @@ fields:
                   - string
                   - 'email:dns,rfc'
                   - 'max:255'
+                placeholder: 'Enter your email'
             -
               handle: company
               field:
@@ -58,10 +61,11 @@ fields:
                   - sometimes
                   - string
                   - 'max:255'
+                placeholder: 'Enter your company name'
             -
               handle: phone
               field:
-                placeholder: 'If you want us to call you'
+                placeholder: '+1 (555) 123-4567'
                 autocomplete: tel
                 type: phone
                 display: Phone
