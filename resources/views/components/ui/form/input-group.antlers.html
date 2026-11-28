@@ -18,7 +18,8 @@ class: ''
 >
     {{ if view:prepend }}
         <span
-            class="text-muted-foreground flex items-center gap-2 ps-2.5 text-sm font-medium select-none"
+            class="text-muted-foreground flex cursor-text items-center gap-2 ps-2.5 text-sm font-medium select-none"
+            @click="$el.parentElement.querySelector('input')?.focus()"
         >
             {{ view:prepend }}
         </span>
@@ -26,7 +27,8 @@ class: ''
     {{ slot }}
     {{ if view:append }}
         <span
-            class="text-muted-foreground flex items-center gap-2 pe-2.5 text-sm font-medium select-none"
+            class="text-muted-foreground flex cursor-text items-center gap-2 pe-2.5 text-sm font-medium select-none"
+            @click="$el.parentElement.querySelector('input')?.focus()"
         >
             {{ view:append }}
         </span>
