@@ -1,19 +1,21 @@
-<s:partial:components.ui.form.label :display="display" :id="id" :hide_display="hide_display" />
-<div class="grid gap-2">
-    <s:partial:components.ui.form.instructions :instructions="instructions" :id="id" />
-    <s:include:components.ui.form.number-input
-        :id="id"
-        :name="name"
-        :min="min"
-        :max="max"
-        :step="step"
-        :default_value="default"
-        :placeholder="placeholder"
-        :readonly="visibility === 'read_only'"
-        :has_instructions="instructions"
-        x_model="form.{handle}"
-        x_aria_invalid="form.invalid('{handle}')"
-        x_change="form.validate('{handle}')"
-    />
-    <s:partial:components.ui.form.error :handle="handle" :id="id" />
-</div>
+<s:partial:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:partial:components.ui.form.label :display="display" :hide_display="hide_display" />
+    <div class="grid gap-2">
+        {{ if instructions }}
+            <s:partial:components.ui.form.instructions :instructions="instructions" />
+        {{ /if }}
+        <s:include:components.ui.form.number-input
+            :id="id"
+            :name="name"
+            :min="min"
+            :max="max"
+            :step="step"
+            :default_value="default"
+            :placeholder="placeholder"
+            :readonly="visibility === 'read_only'"
+            x_model="form.{handle}"
+            x_change="form.validate('{handle}')"
+        />
+        <s:partial:components.ui.form.error :handle="handle" />
+    </div>
+</s:partial:components.ui.form.field>

@@ -60,20 +60,17 @@
                         </p>
                     </div>
                     <div class="card__content">
-                        <div class="grid gap-3">
-                            <s:partial:components.ui.form.label id="contact_name" display="Name" />
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Name" />
                             <s:include:components.ui.form.input
                                 id="contact_name"
                                 name="contact_name"
                                 placeholder="Your full name"
                                 x_model="form.name"
                             />
-                        </div>
-                        <div class="grid gap-3">
-                            <s:partial:components.ui.form.label
-                                id="contact_email"
-                                display="Email"
-                            />
+                        </s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Email" />
                             <s:include:components.ui.form.input
                                 id="contact_email"
                                 name="contact_email"
@@ -82,12 +79,9 @@
                                 placeholder="your@email.com"
                                 x_model="form.email"
                             />
-                        </div>
-                        <div class="grid gap-3">
-                            <s:partial:components.ui.form.label
-                                id="contact_person"
-                                display="Contact person"
-                            />
+                        </s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Contact person" />
                             {{ contact_people = [
                                 ['value' => 'olivia', 'label' => 'Olivia Martin', 'role' => 'Sales', 'initials' => 'OM'],
                                 ['value' => 'jackson', 'label' => 'Jackson Lee', 'role' => 'Support', 'initials' => 'JL'],
@@ -116,12 +110,9 @@
                                     </span>
                                 </s:slot:item>
                             </s:include:components.ui.form.combobox>
-                        </div>
-                        <div class="grid gap-3">
-                            <s:partial:components.ui.form.label
-                                id="contact_message"
-                                display="Message"
-                            />
+                        </s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Message" />
                             <s:include:components.ui.form.textarea
                                 id="contact_message"
                                 name="contact_message"
@@ -129,7 +120,7 @@
                                 placeholder="Tell us about your project…"
                                 x_model="form.message"
                             />
-                        </div>
+                        </s:partial:components.ui.form.field>
                     </div>
                     <div class="card__footer justify-end">
                         <s:partial:components.ui.button as="button" type="button">
@@ -147,11 +138,8 @@
                         </p>
                     </div>
                     <div class="card__content">
-                        <div class="grid gap-3">
-                            <s:partial:components.ui.form.label
-                                id="newsletter_email"
-                                display="Email Address"
-                            />
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Email Address" />
                             <s:include:components.ui.form.input
                                 id="newsletter_email"
                                 name="email"
@@ -160,12 +148,9 @@
                                 placeholder="your@email.com"
                                 x_model="form.email"
                             />
-                        </div>
-                        <div class="grid gap-3">
-                            <s:partial:components.ui.form.label
-                                id="frequency"
-                                display="Frequency"
-                            />
+                        </s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Frequency" />
                             {{ frequency_options = ['daily' => 'Daily updates', 'weekly' => 'Weekly digest', 'monthly' => 'Monthly newsletter'] }}
                             <s:include:components.ui.form.select
                                 id="frequency"
@@ -173,17 +158,17 @@
                                 :options="frequency_options"
                                 x_model="form.frequency"
                             />
-                        </div>
-                        <div class="grid gap-3">
+                        </s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Topics" />
                             {{ topics_options = ['design' => 'Design tips', 'development' => 'Development news', 'marketing' => 'Marketing insights'] }}
                             <s:include:components.ui.form.checkbox-group
                                 id="topics"
                                 name="topics"
-                                legend="Topics"
                                 :options="topics_options"
                                 x_model="form.topics"
                             />
-                        </div>
+                        </s:partial:components.ui.form.field>
                     </div>
                     <div class="card__footer justify-end">
                         <s:partial:components.ui.button as="button" type="button">
@@ -201,23 +186,23 @@
                         <p class="card__description">Set your daily activity goal.</p>
                     </div>
                     <div class="card__content items-center">
-                        <s:include:components.ui.form.number-input
-                            id="steps"
-                            name="steps"
-                            x_model="form.steps"
-                            :min="0"
-                            :max="30000"
-                            :step="100"
-                            control_class="gap-1"
-                            input_class="h-auto w-36 border-transparent bg-transparent p-0 text-4xl font-bold tracking-tighter"
-                        >
-                            <label
-                                for="steps"
-                                class="text-muted-foreground text-xs font-normal uppercase"
+                        <s:partial:components.ui.form.field class="block">
+                            <s:include:components.ui.form.number-input
+                                id="steps"
+                                name="steps"
+                                x_model="form.steps"
+                                :min="0"
+                                :max="30000"
+                                :step="100"
+                                control_class="gap-1"
+                                input_class="h-auto w-36 border-transparent bg-transparent p-0 text-4xl font-bold tracking-tighter"
                             >
-                                Steps/day
-                            </label>
-                        </s:include:components.ui.form.number-input>
+                                <s:partial:components.ui.form.label
+                                    display="Steps/day"
+                                    class="text-muted-foreground text-xs font-normal uppercase"
+                                />
+                            </s:include:components.ui.form.number-input>
+                        </s:partial:components.ui.form.field>
 
                         <div class="flex w-full items-end gap-2">
                             {{ bar_heights = ['h-16', 'h-12', 'h-8', 'h-6', 'h-4', 'h-8', 'h-10', 'h-12', 'h-14', 'h-16'] }}
@@ -245,18 +230,19 @@
                         <p class="card__description">Customize your experience.</p>
                     </div>
                     <div class="card__content">
-                        <div class="grid gap-3">
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Theme" />
                             {{ theme_options = ['light' => 'Light mode', 'dark' => 'Dark mode', 'system' => 'System default'] }}
                             <s:include:components.ui.form.radio-group
                                 id="theme"
                                 name="theme"
-                                legend="Theme"
                                 :options="theme_options"
+                                default_value="system"
                                 x_model="form.theme"
                             />
-                        </div>
-                        <div class="grid gap-3">
-                            <s:partial:components.ui.form.label id="language" display="Language" />
+                        </s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Language" />
                             {{ languages = ['en' => 'English', 'es' => 'Spanish', 'fr' => 'French', 'de' => 'German', 'it' => 'Italian', 'pt' => 'Portuguese', 'ru' => 'Russian', 'zh' => 'Chinese', 'ja' => 'Japanese', 'ko' => 'Korean', 'ar' => 'Arabic'] }}
                             <s:include:components.ui.form.combobox
                                 id="language"
@@ -265,15 +251,15 @@
                                 :options="languages"
                                 x_model="form.language"
                             />
-                        </div>
-                        <div class="grid gap-3">
+                        </s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.field class="flex items-center gap-3">
                             <s:include:components.ui.form.switch
                                 id="notifications"
                                 name="notifications"
-                                label="Notifications"
                                 x_model="form.notifications"
                             />
-                        </div>
+                            <s:partial:components.ui.form.label display="Notifications" />
+                        </s:partial:components.ui.form.field>
                     </div>
                     <div class="card__footer">
                         <s:partial:components.ui.button
@@ -396,18 +382,15 @@
                                     Anyone with the link can view it.
                                 </s:partial:components.ui.popover.description>
                             </div>
-                            <div class="grid gap-2">
-                                <s:partial:components.ui.form.label
-                                    id="share-link"
-                                    display="Link"
-                                />
+                            <s:partial:components.ui.form.field class="grid gap-2">
+                                <s:partial:components.ui.form.label display="Link" />
                                 <input
                                     type="text"
                                     id="share-link"
                                     readonly
                                     value="https://bedrock.remarkable.dev"
                                 />
-                            </div>
+                            </s:partial:components.ui.form.field>
                         </s:partial:components.ui.popover.content>
                     </s:partial:components.ui.popover.popover>
                 </div>

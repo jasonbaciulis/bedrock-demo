@@ -1,13 +1,19 @@
-<div class="grid gap-2">
-    <s:include:components.ui.form.switch
-        :id="id"
-        :name="name"
-        :label="inline_label ?: display"
-        :instructions="instructions"
-        :readonly="visibility === 'read_only'"
-        x_model="form.{handle}"
-        x_aria_invalid="form.invalid('{handle}')"
-        x_change="form.validate('{handle}')"
-    />
-    <s:partial:components.ui.form.error :handle="handle" :id="id" />
-</div>
+<s:partial:components.ui.form.field class="grid gap-2" x_invalid="form.invalid('{handle}')">
+    <div class="flex items-center gap-3">
+        <s:include:components.ui.form.switch
+            :id="id"
+            :name="name"
+            :readonly="visibility === 'read_only'"
+            x_model="form.{handle}"
+            x_change="form.validate('{handle}')"
+        />
+        <s:partial:components.ui.form.label
+            :display="inline_label ?: display"
+            class="text-foreground prose prose-a:underline prose-a:hover:no-underline text-sm/none font-medium"
+        />
+    </div>
+    {{ if instructions }}
+        <s:partial:components.ui.form.instructions :instructions="instructions" />
+    {{ /if }}
+    <s:partial:components.ui.form.error :handle="handle" />
+</s:partial:components.ui.form.field>

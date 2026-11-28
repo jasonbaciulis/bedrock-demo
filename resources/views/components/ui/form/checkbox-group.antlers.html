@@ -1,44 +1,40 @@
 ---
 id: ''
 name: ''
-legend: ''
-instructions: ''
 options: ''
+default_value: ''
 class: ''
 x_model: ''
-x_aria_invalid: ''
 x_change: ''
 ---
 
-<fieldset
+{{ once }}
+    {{ push:scripts }}
+        <s:vite src="resources/js/components/checkbox.js" />
+    {{ /push:scripts }}
+{{ /once }}
+<ui-checkbox-group
     {{ view:id | attribute:id }}
-    {{ view:class | attribute:class }}
-    {{ view:x_aria_invalid | attribute::aria-invalid }}
-    {{ include:components.ui.form.aria-describedby :id="view:id" :has_instructions="view:instructions" :x_aria_invalid="view:x_aria_invalid" }}
+    name="{{ view:name }}[]"
+    {{ view:default_value | attribute:default-value }}
+    {{ if view:x_model }}
+        @valuechange="{{ view:x_model }} = $event.detail.value"
+    {{ /if }}
+    {{ view:x_change | attribute:@change }}
+    class="{{ ['grid gap-4', view:class] | classes | collapse_whitespace }}"
 >
-    <legend class="text-foreground block text-sm font-medium select-none">
-        {{ view:legend }}
-    </legend>
-    <s:partial:components.ui.form.instructions :instructions="view:instructions" :id="view:id" />
-    <div class="mt-3 space-y-4">
-        {{ foreach:options as="option|label" }}
-            <div class="flex items-center gap-3">
-                <input
-                    {{ view:x_model | attribute:x-model }}
-                    id="{{ view:id }}-{{ option | slugify }}-option"
-                    type="checkbox"
-                    name="{{ view:name }}[]"
-                    value="{{ option }}"
-                    {{ view:x_aria_invalid | attribute::aria-invalid }}
-                    {{ view:x_change | attribute:@change }}
-                />
-                <label
-                    for="{{ view:id }}-{{ option | slugify }}-option"
-                    class="text-foreground font-normal"
-                >
-                    {{ label ?? option }}
-                </label>
-            </div>
-        {{ /foreach:options }}
-    </div>
-</fieldset>
+    {{ foreach:options as="option|label" }}
+        <label class="text-foreground flex items-center gap-3 font-normal">
+            <ui-checkbox
+                id="{{ view:id }}-{{ option | slugify }}-option"
+                value="{{ option }}"
+                class="border-input data-checked:border-primary data-checked:bg-primary text-primary-foreground focus-visible:border-ring focus-visible:ring-ring/50 in-data-invalid:border-danger flex size-4 shrink-0 cursor-pointer items-center justify-center rounded-sm border shadow-xs transition-shadow outline-none focus-visible:ring-3 data-disabled:cursor-not-allowed data-disabled:opacity-50"
+            >
+                <ui-checkbox-indicator>
+                    <s:svg src="heroicons/outline/check" class="size-3.5" />
+                </ui-checkbox-indicator>
+            </ui-checkbox>
+            {{ label ?? option }}
+        </label>
+    {{ /foreach:options }}
+</ui-checkbox-group>

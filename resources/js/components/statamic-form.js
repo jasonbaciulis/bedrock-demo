@@ -48,8 +48,11 @@ document.addEventListener('alpine:init', () => {
             const fieldId = event.currentTarget.hash.slice(1)
             const field = document.getElementById(fieldId)
 
-            // A radio or checkbox group links to its fieldset, which cannot take focus.
-            scrollToAndFocus(field.querySelector('input') ?? field, 'center')
+            // A radio or checkbox group cannot take focus, so its first option does.
+            scrollToAndFocus(
+                field.querySelector('input, [role="radio"], [role="checkbox"]') ?? field,
+                'center'
+            )
         },
     }))
 })

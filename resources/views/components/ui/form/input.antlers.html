@@ -6,10 +6,8 @@ placeholder: ''
 autocomplete: ''
 character_limit: ''
 readonly: false
-has_instructions: false
 class: ''
 x_model: ''
-x_aria_invalid: ''
 x_change: ''
 ---
 
@@ -23,7 +21,5 @@ x_change: ''
     {{ view:character_limit | attribute:maxlength }}
     {{ view:autocomplete | attribute:autocomplete }}
     {{ view:readonly ?= 'readonly' }}
-    {{ view:x_aria_invalid | attribute::aria-invalid }}
-    {{ include:components.ui.form.aria-describedby :id="view:id" :has_instructions="view:has_instructions" :character_limit="view:character_limit" :x_aria_invalid="view:x_aria_invalid" }}
     {{ view:x_change | attribute:@change }}
 />

@@ -4,10 +4,8 @@ name: ''
 max: 5
 half_stars: false
 readonly: false
-has_instructions: false
 class: ''
 x_model: ''
-x_aria_invalid: ''
 x_change: ''
 ---
 
@@ -22,11 +20,8 @@ x_change: ''
     {{ view:max | attribute:max }}
     {{ view:half_stars ?= 'step="0.5"' }}
     {{ view:readonly ?= 'read-only' }}
-    {{ if view:id }}aria-labelledby="{{ view:id }}-label"{{ /if }}
     {{ view:x_model | attribute:x-model }}
     {{ view:x_change | attribute:@change }}
-    {{ view:x_aria_invalid | attribute::aria-invalid }}
-    {{ include:components.ui.form.aria-describedby :id="view:id" :has_instructions="view:has_instructions" :x_aria_invalid="view:x_aria_invalid" }}
     class="{{ ['flex flex-wrap gap-1 data-disabled:opacity-50', view:class] | classes | collapse_whitespace }}"
 >
     <template>
