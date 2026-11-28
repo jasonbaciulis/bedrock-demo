@@ -1,6 +1,4 @@
-<div>
-    {{ if icon }}
-        <svg :src="icon" class="size-6" />
-    {{ /if }}
-    {{ content | markdown }}
-</div>
+<s:partial:components.ui.alert
+    :variant="state"
+    :description="content"
+/>
