@@ -17,6 +17,7 @@
     [type='password'],
     [type='tel'],
     [type='date'],
+    [type='number'],
     [type='file'] {
         @apply disabled:bg-input/50 flex h-8 w-full min-w-0 bg-transparent px-2.5 py-1 text-base transition-colors disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 md:text-sm;
     }
