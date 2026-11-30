@@ -11,7 +11,14 @@
             :default_value="value"
             x_model="form.{handle}"
             x_change="form.validate('{handle}')"
-        />
+            class="grid grid-cols-2 gap-3"
+        >
+            <s:include:components.ui.form.radio-card
+                :id="id"
+                :value="value"
+                :label="option ?? value"
+            />
+        </s:include:components.ui.form.radio-group>
         <s:partial:components.ui.form.error :handle="handle" />
     </div>
 </s:partial:components.ui.form.field>
