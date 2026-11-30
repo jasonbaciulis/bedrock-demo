@@ -23,6 +23,7 @@ export default defineConfig(({ mode }) => {
                     'resources/js/components/dialog.js',
                     'resources/js/components/field.js',
                     'resources/js/components/number-input.js',
+                    'resources/js/components/ranking.js',
                     'resources/js/components/rating.js',
                     'resources/js/components/select.js',
                     'resources/js/components/switch.js',

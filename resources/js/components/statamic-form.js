@@ -50,7 +50,7 @@ document.addEventListener('alpine:init', () => {
 
             // A radio or checkbox group cannot take focus, so its first option does.
             scrollToAndFocus(
-                field.querySelector('input, [role="radio"], [role="checkbox"]') ?? field,
+                field.querySelector('[role="radio"], [role="checkbox"]') ?? field,
                 'center'
             )
         },
