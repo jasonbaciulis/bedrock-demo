@@ -1,24 +1,53 @@
-{{ foreach:scale_values as="scale_value" }}
-    {{ middle_index = "{{ total_results | subtract:1 | divide:2 | floor }}" }}
-    <label>
-        <input
-            id="{{ id }}-{{ scale_value }}-option"
-            type="radio"
-            name="{{ name }}"
-            value="{{ scale_value }}"
-            {{ if js_driver }}{{ js_attributes }}{{ /if }}
-            {{ if value !== null && value !== '' && (value | to_string) === (scale_value | to_string) }}checked{{ /if }}
-            {{ if validate|contains:required }}required{{ /if }}
-            {{ if error }}
-                aria-invalid="true" aria-describedby="{{ id }}-error"
-            {{ elseif instructions }}
-                aria-describedby="{{ id }}-instructions"
+{{#
+    The flipped scale_values map each scale value to its position, so the slot gets the value as `value`
+    and the position as `option`. The visible scale labels are aria-hidden, because the sr-only text in
+    the first, middle and last option already announces them.
+#}}
+{{ last_position = scale_values | count | subtract:1 }}
+{{ middle_position = last_position | divide:2 | floor }}
+<s:partial:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:partial:components.ui.form.label :display="display" :hide_display="hide_display" />
+    <div class="grid gap-3">
+        {{ if instructions }}
+            <s:partial:components.ui.form.instructions :instructions="instructions" />
+        {{ /if }}
+        <div class="grid gap-2">
+            <s:include:components.ui.form.radio-group
+                :id="id"
+                :name="name"
+                :options="scale_values | flip"
+                :default_value="value"
+                x_model="form.{handle}"
+                x_change="form.validate('{handle}')"
+                class="flex flex-wrap gap-2"
+            >
+                <label
+                    class="border-border bg-background text-foreground hover:bg-muted has-focus-visible:border-ring has-focus-visible:ring-ring/50 has-data-checked:border-primary has-data-checked:bg-primary has-data-checked:text-primary-foreground in-data-invalid:border-danger flex h-9 min-w-9 flex-1 cursor-pointer items-center justify-center rounded-lg border px-2 text-sm font-medium tabular-nums shadow-xs transition-all select-none has-focus-visible:ring-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50"
+                >
+                    <span class="sr-only">
+                        <s:include:components.ui.form.radio :id="id" :value="value" />
+                    </span>
+                    {{ value }}
+                    {{ if option == 0 && low_label }}
+                        <span class="sr-only">, {{ low_label }}</span>
+                    {{ elseif option == middle_position && middle_label }}
+                        <span class="sr-only">, {{ middle_label }}</span>
+                    {{ elseif option == last_position && high_label }}
+                        <span class="sr-only">, {{ high_label }}</span>
+                    {{ /if }}
+                </label>
+            </s:include:components.ui.form.radio-group>
+            {{ if low_label || middle_label || high_label }}
+                <div
+                    aria-hidden="true"
+                    class="text-muted-foreground grid grid-cols-3 gap-2 text-sm"
+                >
+                    <span>{{ low_label }}</span>
+                    <span class="text-center">{{ middle_label }}</span>
+                    <span class="text-end">{{ high_label }}</span>
+                </div>
             {{ /if }}
-        />
-        {{ scale_value }}
-        {{ if first && low_label }}- {{ low_label }}
-        {{ elseif index == middle_index && middle_label }}
-            - {{ middle_label }}
-        {{ elseif last && high_label }}- {{ high_label }}{{ /if }}
-    </label>
-{{ /foreach:scale_values }}
+        </div>
+        <s:partial:components.ui.form.error :handle="handle" />
+    </div>
+</s:partial:components.ui.form.field>
