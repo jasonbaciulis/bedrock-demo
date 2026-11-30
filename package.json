@@ -25,7 +25,7 @@
         "concurrently": "^10.0.7",
         "embla-carousel": "^8.6.0",
         "eslint": "^10.15.0",
-        "eslint-config-prettier": "^10.1.8",
+        "eslint-config-prettier": "^10.1.9",
         "eslint-plugin-unicorn": "^80.0.0",
         "globals": "^17.14.0",
         "heroicons": "^2.2.0",
@@ -37,6 +37,6 @@
         "prettier-plugin-blade": "^3.3.3",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.3.8"
+        "vite": "^8.4.0"
     }
 }
