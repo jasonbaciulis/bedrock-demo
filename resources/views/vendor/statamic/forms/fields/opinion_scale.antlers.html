@@ -21,12 +21,11 @@
                 x_change="form.validate('{handle}')"
                 class="flex flex-wrap gap-2"
             >
-                <label
-                    class="border-border bg-background text-foreground hover:bg-muted has-focus-visible:border-ring has-focus-visible:ring-ring/50 has-data-checked:border-primary has-data-checked:bg-primary has-data-checked:text-primary-foreground in-data-invalid:border-danger flex h-9 min-w-9 flex-1 cursor-pointer items-center justify-center rounded-lg border px-2 text-sm font-medium tabular-nums shadow-xs transition-all select-none has-focus-visible:ring-3 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50"
+                <s:include:components.ui.form.radio-chip
+                    :id="id"
+                    :value="value"
+                    class="min-w-9 flex-1 tabular-nums"
                 >
-                    <span class="sr-only">
-                        <s:include:components.ui.form.radio :id="id" :value="value" />
-                    </span>
                     {{ value }}
                     {{ if option == 0 && low_label }}
                         <span class="sr-only">, {{ low_label }}</span>
@@ -35,7 +34,7 @@
                     {{ elseif option == last_position && high_label }}
                         <span class="sr-only">, {{ high_label }}</span>
                     {{ /if }}
-                </label>
+                </s:include:components.ui.form.radio-chip>
             </s:include:components.ui.form.radio-group>
             {{ if low_label || middle_label || high_label }}
                 <div

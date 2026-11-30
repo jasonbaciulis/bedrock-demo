@@ -26,7 +26,7 @@ x_change: ''
     '@lg:grid-cols-3 @2xl:grid-cols-4' => view:columns == 4
 ] | classes | collapse_whitespace }}
 {{ image_class = [
-    'bg-muted w-full rounded-lg object-cover',
+    'bg-muted w-full rounded-md object-cover',
     'aspect-square' => view:aspect_ratio == '1/1',
     'aspect-4/3' => view:aspect_ratio == '4/3',
     'aspect-3/2' => view:aspect_ratio == '3/2',
@@ -45,8 +45,11 @@ x_change: ''
         :x_change="view:x_change"
         :class="grid_class"
     >
-        <label
-            class="bg-card text-card-foreground has-data-checked:border-primary has-data-checked:ring-primary in-data-invalid:border-danger grid cursor-pointer gap-3 rounded-xl border p-2 shadow-xs has-data-checked:ring-1 has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50"
+        <s:include:components.ui.form.choice-card
+            :control="control"
+            :id="id"
+            :value="value"
+            :label="option:label ?? value"
         >
             {{ if option:image }}
                 <img
@@ -57,10 +60,6 @@ x_change: ''
                     decoding="async"
                 />
             {{ /if }}
-            <span class="flex items-center justify-between gap-3 px-1 pb-1">
-                <span class="text-sm font-medium">{{ option:label ?? value }}</span>
-                <s:include src="components.ui.form.{control}" :id="id" :value="value" />
-            </span>
-        </label>
+        </s:include:components.ui.form.choice-card>
     </s:include>
 </div>

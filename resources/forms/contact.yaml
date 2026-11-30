@@ -251,6 +251,10 @@ fields:
               field:
                 type: opinion_scale
                 display: 'Opinion Scale'
+                max: 10
+                low_label: Low
+                middle_label: Mid
+                high_label: High
             -
               handle: ranking
               field:
@@ -295,6 +299,11 @@ fields:
                 instructions: Number
                 min: 1
                 max: 100
+            -
+              handle: yes_no
+              field:
+                type: yes_no
+                display: Yes/No
             -
               handle: currency
               field:
