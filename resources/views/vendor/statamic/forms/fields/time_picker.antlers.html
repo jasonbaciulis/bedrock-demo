@@ -1,15 +1,19 @@
-<input
-    id="{{ id }}"
-    type="time"
-    name="{{ name }}"
-    value="{{ value }}"
-    {{ if placeholder }}placeholder="{{ placeholder }}"{{ /if }}
-    {{ if autocomplete }}autocomplete="{{ autocomplete }}"{{ /if }}
-    {{ if js_driver }}{{ js_attributes }}{{ /if }}
-    {{ if validate|contains:required }}required{{ /if }}
-    {{ if error }}
-        aria-invalid="true" aria-describedby="{{ id }}-error"
-    {{ elseif instructions }}
-        aria-describedby="{{ id }}-instructions"
-    {{ /if }}
-/>
+<s:partial:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:partial:components.ui.form.label :display="display" :hide_display="hide_display" />
+    <div class="grid gap-2">
+        {{ if instructions }}
+            <s:partial:components.ui.form.instructions :instructions="instructions" />
+        {{ /if }}
+        <s:include:components.ui.form.input
+            :id="id"
+            :name="name"
+            type="time"
+            :autocomplete="autocomplete"
+            :placeholder="placeholder"
+            :readonly="visibility === 'read_only'"
+            x_model="form.{handle}"
+            x_change="form.validate('{handle}')"
+        />
+        <s:partial:components.ui.form.error :handle="handle" />
+    </div>
+</s:partial:components.ui.form.field>
