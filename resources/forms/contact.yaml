@@ -167,21 +167,19 @@ fields:
             -
               handle: current_website
               field:
-                placeholder: 'If you already have a website'
-                autocomplete: url
-                type: short_answer
+                type: website
                 display: 'Current website'
+                placeholder: 'If you already have a website'
+                width: 66
                 validate:
                   - sometimes
                   - active_url
-                width: 50
             -
               handle: design_file
               field:
                 max_files: 2
                 type: upload
                 display: 'Design file'
-                width: 50
             -
               handle: referral_source
               field:
