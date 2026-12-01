@@ -136,18 +136,19 @@ const ranking = definePrimitive({
                 pointerdown: (event, { api, key }) => api.reorder.pointerdown(event, key),
             },
         }),
-        // An option's children are presentational, so Top is for pointers only. The keyboard picks the item up and presses Home.
+        // An option's children are presentational, so a focusable Top fails axe nested-interactive. Top is a hidden pointer
+        // shortcut, and the keyboard picks the item up and presses Home.
         top: slot({
             props: { value: { kind: 'key', from: 'item', required: true } },
-            role: 'button',
-            focus: 'native',
-            press: ({ api, key }) => {
-                api.move(key, 0)
-                api.roving.focus(key)
+            on: {
+                click: (event, { api, key }) => {
+                    api.move(key, 0)
+                    api.roving.focus(key)
+                },
             },
             attrs: (state, { api, key }) => ({
-                tabindex: '-1',
-                'aria-disabled': String(api.reorder.order(state)[0] === key),
+                'aria-hidden': 'true',
+                'data-disabled': api.reorder.order(state)[0] === key ? '' : undefined,
             }),
         }),
         move: slot({
@@ -168,6 +169,6 @@ createParts(ranking, {
     list: { tag: 'ui-ranking-list', display: 'block' },
     item: { tag: 'ui-ranking-item', display: 'block' },
     handle: { tag: 'ui-ranking-handle', display: 'block' },
-    top: { tag: 'ui-ranking-top', target: wrappedButton, display: 'contents' },
+    top: { tag: 'ui-ranking-top', display: 'inline-flex' },
     move: { tag: 'ui-ranking-move', target: wrappedButton, display: 'contents' },
 })
