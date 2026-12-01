@@ -4,11 +4,11 @@
         {{ if instructions }}
             <s:partial:components.ui.form.instructions :instructions="instructions" />
         {{ /if }}
-        <s:include:components.ui.form.file
+        <s:include:components.ui.form.file-input
             :id="id"
             :name="name"
             :multiple="max_files !== 1"
-            x_model="form.{handle}"
+            :max_files="max_files"
             x_change="form.validate('{handle}')"
         />
         <s:partial:components.ui.form.error :handle="handle" />
