@@ -44,8 +44,7 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        focusField(event) {
-            const fieldId = event.currentTarget.hash.slice(1)
+        focusField(fieldId) {
             const field = document.getElementById(fieldId)
 
             // A radio or checkbox group cannot take focus, so its first option does.

@@ -278,6 +278,9 @@ fields:
                 display: Attachments
                 instructions: 'Add a brief, sitemap or brand guidelines. Up to 3 files.'
                 max_files: 3
+                store: true
+                container: assets
+                folder: attachments
         -
           display: 'Intro call'
           collapsibleInteracted: true
@@ -338,10 +341,10 @@ fields:
                     key: referral
                     value: Referral
             -
-              handle: referal_spacer
+              handle: referral_spacer
               field:
                 type: spacer
-                display: 'Referal spacer'
+                display: 'Referral spacer'
                 width: 50
             -
               handle: referrer
