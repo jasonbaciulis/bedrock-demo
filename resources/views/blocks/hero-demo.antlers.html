@@ -557,7 +557,7 @@
                         <span class="sr-only lg:not-sr-only">Previous</span>
                     </s:partial:components.ui.button>
 
-                    <div class="flex gap-1">
+                    <div class="hidden gap-1 md:flex">
                         <s:partial:components.ui.button
                             as="button"
                             variant="ghost"
@@ -586,6 +586,13 @@
                             label="12"
                         />
                     </div>
+
+                    <s:partial:components.ui.text
+                        size="sm"
+                        class="shrink-0 leading-none font-semibold md:hidden"
+                    >
+                        2 of 12
+                    </s:partial:components.ui.text>
 
                     <s:partial:components.ui.button as="button" variant="ghost" class="shrink-0">
                         <span class="sr-only lg:not-sr-only">Next</span>
