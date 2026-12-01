@@ -31,9 +31,9 @@ test('an empty value without a message throws a default message', function (): v
 
 test('an empty value is logged and rendered when debug mode is off', function (): void {
     config(['app.debug' => false]);
-    Log::spy();
+    $log = Log::spy();
 
     expect(renderRequired(''))->toBeEmpty();
 
-    Log::shouldHaveReceived('notice')->once()->with('Error in [required] modifier: The value is missing.');
+    $log->shouldHaveReceived('notice')->once()->with('Error in [required] modifier: The value is missing.');
 });
