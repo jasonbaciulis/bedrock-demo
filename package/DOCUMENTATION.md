@@ -36,14 +36,14 @@ Once you have started the development server with `composer run dev`, the websit
 ## Views folder structure
 ```
 resources/views/
-├── blocks/                      # Page building blocks (Replicator fields)
-├── components/                  # Project specific reusable components
-│   └── ui/                      # Highly-reusable shadcn/ui style Alpine.js components
-│       └── form/                # Statamic form (create), field wrapper and shared form parts (label, error, instructions, etc.)
-│           └── fields/          # Form field types (custom Statamic form fields will require a snake_case view file here)
-├── partials/                    # Template partials and fragments (things that aren't really reusable go here)
-├── sets/                        # Content sets for Article Block
-└── errors/                      # Error page templates
+├── blocks/                       # Page building blocks (Replicator fields)
+├── components/                   # Project specific reusable components
+│   └── ui/                       # Highly-reusable components built on ui-sdk web components
+│       └── form/                 # Statamic form, field wrapper, inputs and shared form parts (label, error, instructions, etc.)
+├── partials/                     # Template partials and fragments (things that aren't really reusable go here)
+├── sets/                         # Content sets for Article Block
+├── vendor/statamic/forms/fields/ # Form field types (a custom Statamic form field needs a snake_case view file here)
+└── errors/                       # Error page templates
 ```
 
 ## Included blocks
