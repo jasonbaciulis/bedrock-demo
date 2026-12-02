@@ -20,7 +20,7 @@ class: ''
     {{ /push:scripts }}
 {{ /once }}
 <ui-carousel
-    aria-label="{{ view:label | required('carousel needs a label prop.') }}"
+    aria-label="{{ view:label }}"
     orientation="{{ view:orientation }}"
     align="{{ view:align }}"
     {{ (view:loop | to_bool) ?= 'loop' }}
