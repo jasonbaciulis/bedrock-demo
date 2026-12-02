@@ -1,9 +1,4 @@
-<s:nav
-    handle="header"
-    max_depth="2"
-    select="title|url|is_external|icon|badge|two_col_menu"
-    as="items"
->
+<s:nav handle="header" max_depth="2" select="title|url|is_external|icon|badge|layout" as="items">
     {{# Mobile menu #}}
     <div
         x-cloak
@@ -37,22 +32,43 @@
                     <div class="divide-foreground/10 -my-6 divide-y">
                         <div class="space-y-2 py-6">
                             {{ items }}
-                                {{ if children && two_col_menu }}
+                                {{ if children && layout:value == 'two_columns' }}
                                     {{ children scope="child" }}
-                                        <s:partial:partials.nav-header-item
-                                            :url="child:url"
-                                            :title="child:title"
-                                            :is_external="child:is_external"
-                                            :icon="child:icon"
-                                            :badge="child:badge"
-                                        />
+                                        <a
+                                            href="{{ child:url }}"
+                                            class="group hover:bg-accent relative -mx-2 flex items-center gap-x-4 rounded-lg p-2 transition-colors"
+                                            {{ child:is_external ?= 'target="_blank"' }}
+                                        >
+                                            {{ if child:icon }}
+                                                <s:svg
+                                                    :src="child:icon"
+                                                    class="text-muted-foreground group-hover:text-primary size-6 transition-colors"
+                                                />
+                                            {{ /if }}
+                                            <div>
+                                                <span class="text-foreground font-medium">
+                                                    {{ child:title }}
+                                                    {{ if child:is_external }}
+                                                        <s:partial:components.ui.new-tab-hint />
+                                                    {{ /if }}
+                                                </span>
+                                                {{ if child:badge }}
+                                                    <s:partial:components.ui.badge
+                                                        variant="outline"
+                                                        class="relative -top-px ml-1.5"
+                                                    >
+                                                        {{ child:badge }}
+                                                    </s:partial:components.ui.badge>
+                                                {{ /if }}
+                                            </div>
+                                        </a>
                                     {{ /children }}
                                 {{ /if }}
                             {{ /items }}
                         </div>
                         <div class="space-y-2 py-6">
                             {{ items }}
-                                {{ if children && !two_col_menu }}
+                                {{ if children && layout:value != 'two_columns' }}
                                     {{ children scope="child" }}
                                         <s:partial:partials.nav-link
                                             :url="child:url"

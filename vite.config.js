@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => {
                     'resources/js/components/checkbox.js',
                     'resources/js/components/newsletter.js',
                     'resources/js/components/menu.js',
+                    'resources/js/components/navigation-menu.js',
                     'resources/js/components/popover.js',
                     'resources/js/components/radio.js',
                     'resources/js/components/combobox.js',
