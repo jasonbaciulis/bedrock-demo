@@ -1,4 +1,5 @@
 ---
+modal: ''
 class: ''
 ---
 
@@ -7,6 +8,6 @@ class: ''
         <s:vite src="resources/js/components/popover.js" />
     {{ /push:scripts }}
 {{ /once }}
-<ui-popover {{ view:class | attribute:class }}>
+<ui-popover {{ view:modal | attribute:modal }} {{ view:class | attribute:class }}>
     {{ slot }}
 </ui-popover>
