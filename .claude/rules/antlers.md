@@ -75,7 +75,6 @@ Example:
 ```antlers
 {{ title }}
 {{ content | markdown }}
-{{ if featured }}...{{ /if }}
 ```
 
 ### Use component tag syntax for Antlers
@@ -108,12 +107,12 @@ Templates must:
 
 Content editors should never be able to break the site.
 
-## Reusing design system
+## Reusing the Design System
 
 Always check if you can reuse UI components in `resources/views/components/`, such as `components.ui.text` for body text sizes, or partials/fragments in `resources/views/partials/`.
 Also, check `resources/css/components` for reusable CSS classes, and `resources/css/utilities` for the utilities, such as the heading classes `.h1`–`.h6` in `headings.css`.
 
-### Buttons
+### Use the button component for every button
 
 - Render every button and button-styled link with `components.ui.button`. Do not write raw `btn btn--*` classes in templates.
 - Pass extra icons or `sr-only` text in the slot. Pass attributes with the props of the component (`id`, `aria_label`, …) and Alpine bindings with the `x_*` props (`x_click`, `x_aria_expanded`, `x_ref`, …). When an attribute has no prop, add one to the component.
