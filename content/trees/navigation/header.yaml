@@ -7,28 +7,28 @@ tree:
     children:
       -
         id: 37088119-4c2d-47dc-b6ec-d570745e2591
-        title: ui-sdk
-        url: '#'
+        title: Introduction
+        url: '#faqs'
         data:
-          description: 'Accessible components for React, Vue, Svelte, Solid and Web Components.'
+          description: 'A Statamic starter kit with page block builder, accessible web components and AI tools.'
       -
         id: d0e3478e-bafc-4145-9394-34c2e3a23760
-        title: Introduction
-        url: '#'
+        title: Installation
+        url: 'https://github.com/jasonbaciulis/bedrock/blob/main/DOCUMENTATION.md#installation'
         data:
-          description: 'Unstyled components with one core for every framework.'
+          description: 'Create a project with the Statamic CLI and start it with one command.'
       -
         id: 7807215a-64f0-4317-ae90-a9c4f1ee8de0
-        title: Installation
-        url: '#'
+        title: 'Page blocks'
+        url: 'https://github.com/jasonbaciulis/bedrock/blob/main/DOCUMENTATION.md#included-blocks'
         data:
-          description: 'Add the package for your framework and render your first part.'
+          description: 'Build pages from blocks such as Article, FAQs, Contact and Blog Excerpt.'
       -
         id: 75cc63f6-a98f-4595-8570-38e074dd297c
-        title: Styling
-        url: '#'
+        title: 'Style guide'
+        url: '#style-guide'
         data:
-          description: 'Style parts with data attributes, CSS variables and any CSS.'
+          description: 'See the grid, colors, buttons and typography on one page.'
   -
     id: 9c74a50b-ff08-426c-9cfb-6af66257c714
     title: Components
@@ -37,40 +37,40 @@ tree:
     children:
       -
         id: a04cebc3-528a-482b-9c6e-f7f41151771b
-        title: 'Alert Dialog'
-        url: '#'
+        title: 'Form fields'
+        url: '#contact'
         data:
-          description: 'Asks for a decision before anything else on the page can be used.'
+          description: 'Every Statamic field type, with labels, hints and error messages.'
       -
         id: 0c5b69ab-bd21-46ea-b16d-cf97bf29346f
-        title: 'Hover Card'
-        url: '#'
+        title: Dialog
+        url: '#components'
         data:
-          description: 'A preview of what a link points to, for people who pause on it.'
+          description: 'Opens content above the page and keeps focus inside until it closes.'
       -
         id: deb5649a-7ae8-4862-87af-685f59cea80e
-        title: Progress
-        url: '#'
+        title: Menu
+        url: '#components'
         data:
-          description: 'Shows how far along a task is, like an upload.'
+          description: 'A list of actions that opens from a button.'
       -
         id: 03a46e6a-f4a1-4aca-8b4c-120ac20b6ccd
-        title: 'Scroll Area'
-        url: '#'
-        data:
-          description: 'Scrolls its content with scrollbars you can style.'
-      -
-        id: 712a72f6-cd86-482c-bd4d-eecad16adf40
         title: Tabs
-        url: '#'
+        url: '#components'
         data:
           description: 'Shows one panel of content at a time, picked from a list of tabs.'
       -
-        id: 0aa4e150-4b6d-4a75-a6ff-84eeec5d401f
-        title: Tooltip
-        url: '#'
+        id: 712a72f6-cd86-482c-bd4d-eecad16adf40
+        title: Accordion
+        url: '#faqs'
         data:
-          description: 'A short label for a control, shown on hover or keyboard focus.'
+          description: 'Shows and hides sections of content, as in the FAQs block.'
+      -
+        id: 0aa4e150-4b6d-4a75-a6ff-84eeec5d401f
+        title: Carousel
+        url: '#components'
+        data:
+          description: 'Moves through images or cards with buttons or a swipe.'
   -
     id: e65d9cd4-c9b9-4963-bd6e-b1bad7668f1d
     title: 'With Icon'
