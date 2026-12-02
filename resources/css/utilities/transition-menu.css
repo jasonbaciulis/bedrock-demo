@@ -1,5 +1,5 @@
 @utility transition-menu {
-    @apply transition duration-100 ease-out data-ending-style:overflow-hidden motion-reduce:duration-0;
+    @apply transition duration-100 ease-out data-ending-style:overflow-hidden motion-reduce:transition-none;
 
     &:is([data-starting-style], [data-ending-style]) {
         @apply scale-95 opacity-0;

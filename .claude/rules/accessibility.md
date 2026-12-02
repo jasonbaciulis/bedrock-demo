@@ -24,7 +24,7 @@ Check each item before you finish:
 - **State.** Expose dynamic state with `aria-expanded`, `aria-current="page"`, `aria-controls`.
 - **Links.** Link text makes sense out of context. Add visually hidden context to generic text such as "Read more". Tell users when a link opens a new tab.
 - **Forms.** Every input has a visible `<label>`. Error text is connected to its input with `aria-describedby`. A placeholder is never the only label.
-- **Motion.** Respect `prefers-reduced-motion`.
+- **Motion.** Respect `prefers-reduced-motion`. On ui-sdk elements, turn off transitions with `motion-reduce:transition-none`, not `motion-reduce:duration-0`. ui-sdk waits only for the animations that `getAnimations()` returns, so a closed element is removed at once. A state rule such as `[data-ending-style] { duration-150 }` has a higher specificity and overrides `duration-0`.
 - **Reflow and zoom.** Content works at 320 CSS px width and at 400% zoom with no horizontal scroll (1.4.10).
 - **Editor content.** CMS fields can be empty. Never output an empty heading, empty link or empty list.
 
