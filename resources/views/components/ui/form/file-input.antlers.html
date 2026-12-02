@@ -30,10 +30,8 @@ x_change: ''
                     as="button"
                     variant="link"
                     class="h-auto aria-invalid:not-focus-visible:ring-0"
+                    :id="view:id"
                 >
-                    {{ slot:attributes }}
-                        {{ view:id | attribute:id }}
-                    {{ /slot:attributes }}
                     {{ view:multiple ? 'choose files' : 'choose a file' }}
                 </s:partial:components.ui.button>
             </ui-file-input-trigger>
