@@ -4,7 +4,7 @@ blueprint: page
 title: Home
 template: default
 updated_by: 6d26d0a8-ff9c-4c3e-a25e-7e036508908c
-updated_at: 1796208220
+updated_at: 1796300989
 blocks:
   -
     id: ZbruxJDq
@@ -30,6 +30,7 @@ blocks:
         target_blank: false
         url: '#components'
         variant: secondary
+    video: 'https://youtu.be/CqfhlMizZy4?si=HdQfBZlY59T0UFhE'
   -
     id: s343JCRf
     type: style_guide

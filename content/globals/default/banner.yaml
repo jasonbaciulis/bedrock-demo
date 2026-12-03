@@ -6,18 +6,18 @@ text:
     marks:
       -
         type: bold
-    text: 'Big news!'
+    text: 'Big update!'
   -
     type: text
-    text: " We're excited to announce a brand new product. "
+    text: ' Bedrock 6.0 is here with accessible ui-sdk web components. '
   -
     type: text
     marks:
       -
         type: link
         attrs:
-          href: '#'
+          href: 'https://github.com/jasonbaciulis/bedrock/releases'
           rel: noopener
           target: null
           title: null
-    text: 'Check it out →'
+    text: 'See what’s new →'
