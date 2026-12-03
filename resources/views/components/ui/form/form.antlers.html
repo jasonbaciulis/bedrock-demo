@@ -31,6 +31,7 @@ submit_label: 'Submit'
                 />
             </template>
 
+            {{# Full static caching replaces the token in a plain `_token` input, so we set `csrf="false"` on the form. #}}
             <input type="hidden" name="_token" value="{{ csrf_token }}" />
 
             <s:partial:components.ui.form.honeypot

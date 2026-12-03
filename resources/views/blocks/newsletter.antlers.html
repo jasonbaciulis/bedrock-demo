@@ -43,6 +43,7 @@
                 handle="fax_number"
                 :form_handle="newsletter_id"
             />
+            {{# Full static caching replaces the token in this input, so the form works on a cached page. #}}
             <input type="hidden" name="_token" value="{{ csrf_token }}" />
 
             <s:partial:components.ui.form.field
