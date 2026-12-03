@@ -20,8 +20,8 @@ test('the newsletter endpoint rejects an invalid email address', function (mixed
     'undeliverable domain' => 'subscriber@example.invalid',
 ]);
 
-test('the newsletter endpoint returns 429 after 60 requests in one minute', function (): void {
-    foreach (range(1, 60) as $request) {
+test('the newsletter endpoint returns 429 after 10 requests in one minute', function (): void {
+    foreach (range(1, 10) as $request) {
         $this->postJson(route('newsletter'))->assertUnprocessable();
     }
 
