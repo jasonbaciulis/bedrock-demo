@@ -5,6 +5,7 @@ paths:
   - "app/Http/Concerns/**"
   - "app/Attributes/**"
   - "app/Scopes/**"
+  - "routes/**"
 ---
 
 # Controllers Best Practices
@@ -41,3 +42,4 @@ paths:
 - Actions are writes-only. A read has no side effects, so it never becomes an Action; it goes to one of these homes instead, in order of reach:
   1. **Custom Eloquent Builder** — composable constraints that return `self` (`visibleTo`, `search`). Page filters compose them via a single `filterBy(array $filters)` builder method fed from the index FormRequest's typed `submittedFilters()` accessor.
   2. **Reusable query component in `app/Scopes`** — an invokable class for query logic with no single builder owner: constraints shared across models, or a read that executes the query and returns another value (a paginator, an aggregate). Parameters arrive via the constructor; `__invoke(Builder $query)` does the work; named for what it answers (no suffix). Apply it with the builder's `tap()` when it only constrains and the chain continues, or `pipe()` when it executes the query and ends the chain with a result.
+  3. **`app/Support`** — a read that is not a database query, for example of files. See the support rules.

@@ -6,6 +6,7 @@ paths:
 # Actions Guidelines
 
 - This application uses the Action pattern and prefers for much logic to live in reusable and composable Action classes.
+- Actions are writes-only. A read has no side effects, so it is never an Action. A database read goes to a custom Eloquent Builder or `app/Scopes` (see the controllers rules). Any other read, for example of files, goes to `app/Support` (see the support rules).
 - Actions live in `app/Actions`, they are named based on what they do, with no suffix.
 - Actions will be called from many different places: jobs, commands, HTTP requests, API requests, MCP requests, and more.
 - Create dedicated Action classes for business logic with a single `handle()` method.
