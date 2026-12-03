@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Before running Statamic, you should ensure that your local machine has PHP 8.5 or later and [Composer](https://getcomposer.org/) installed. If you are developing on macOS, PHP and Composer can be installed via [Homebrew](https://brew.sh/). In addition, I recommend [installing Bun](https://bun.sh/) for frontend dependencies.
+Before running Statamic, you should ensure that your local machine has PHP 8.4 or later and [Composer](https://getcomposer.org/) installed. If you are developing on macOS, PHP and Composer can be installed via [Homebrew](https://brew.sh/). In addition, I recommend [installing Bun](https://bun.sh/) for frontend dependencies.
 
 The queue runs on [Laravel Horizon](https://laravel.com/docs/13.x/horizon), so you also need Redis. Use the Redis service in [Herd Pro](https://herd.laravel.com/docs/macos/herd-pro-services/services), or install it with `brew install redis && brew services start redis`.
 
@@ -27,10 +27,10 @@ Once you have started the development server with `composer run dev`, the websit
 After `statamic new` copies the files, it runs `StarterKitPostInstall.php`. The hook:
 
 1. Removes the Statamic skeleton files that the kit does not use: the `home` view, the example tests, `tests/CreatesApplication.php` and the abstract `Controller`.
-2. Sets the PHP requirement in `composer.json` to `^8.5`.
+2. Sets the PHP requirement in `composer.json` to `^8.4`.
 3. Installs the dev dependencies (Pest, PHPStan, Rector and others) with `composer require --dev --with-all-dependencies`. Statamic installs dev dependencies without `--with-all-dependencies`, which Pest 5 and PHPUnit 13 need, so the hook does it.
 4. Adds the Bedrock Composer scripts: `setup`, `dev`, `lint`, `test` and the `test:*` scripts.
-5. Runs `php artisan boost:install` and `php artisan mcp:statamic:install`. These write `.mcp.json` (see [AI setup](#ai-setup)).
+5. Runs `php artisan boost:install` and `php artisan mcp:statamic:install`. Boost asks which agents you use, and writes the skills for each of them. Both commands write `.mcp.json` (see [AI setup](#ai-setup)).
 6. Runs `bun install`, copies the Heroicons to `resources/svg/heroicons`, and formats the default files with `composer run lint`.
 
 When a step fails, the installer shows the command to run manually.
@@ -179,12 +179,14 @@ The kit is set up for [Claude Code](https://claude.com/claude-code). Other agent
 | `AGENTS.md` | The instructions that agents read at the start of a session. Laravel Boost generates it from its own guidelines and from `.ai/guidelines/`. | Do not edit it. Change `.ai/guidelines/`, then run `php artisan boost:update`. |
 | `.ai/guidelines/` | The Bedrock conventions: CLI commands, blueprints, file names, tests, queues. | Edit a file, then run `php artisan boost:update`. |
 | `.ai/rules/` | Rules for some paths only, for example `antlers.md` for `resources/views/**`. The `paths:` frontmatter of each file sets its globs. `index.md` maps the globs to the files, and `AGENTS.md` tells agents to read it before they edit a file. | Add or edit a file, then run `php artisan boost:index-rules`. |
-| `.claude/skills/` | Skills for Laravel best practices, testing, Tailwind CSS, Horizon, Debugbar and ui-sdk. | Boost manages the skills that `boost.json` lists. |
+| `.ai/skills/` | The kit's own skills. You can also start each one as a slash command:<br>- `/ui-sdk` builds interfaces with ui-sdk.<br>- `/playwriter` controls your Chrome browser.<br>- `/format` fixes code style and type errors until the checks pass.<br>- `/test-cover` writes tests until the coverage is 100%.<br>- `/pr` commits, pushes and opens a pull request to `main`. Only you can start it.<br>- `/reprompt` asks the agent to do a deeper version of the task. | Add or edit a skill, then run `php artisan boost:update`. Boost links each skill here into the skills folder of each agent that you selected, for example `.claude/skills/` or `.cursor/skills/`. |
+| Agent skills folders (`.claude/skills/` and others) | The skills that `boost.json` lists: Boost's skills for Laravel best practices, testing, Tailwind CSS, Horizon and Debugbar, and the links to `.ai/skills/`. | Do not edit them. Boost writes them on `boost:install` and `boost:update`. |
 | `.mcp.json` | The MCP servers: Laravel Boost (documentation search, database, logs and errors) and Statamic MCP (entries, blueprints, globals, terms and assets). | The installer writes it, because it holds paths for your machine. |
 
 Know these points:
 
 - `composer update` runs `boost:update`, which generates `AGENTS.md` and the Boost skills again. Put your changes in `.ai/guidelines/` and `.ai/rules/`, or the next update removes them.
+- The ui-sdk skill comes from the installed `@ui-sdk/core` package, so it always matches your ui-sdk version. `composer update` updates the npm packages (`npm-check-updates -u`, then `bun install`), then runs `bun run sync:skills`, which copies the skill to `.ai/skills/ui-sdk/`, and then `boost:update`. If you update `@ui-sdk/*` with `bun update` instead, run `bun run sync:skills` yourself.
 - The local Statamic MCP server runs with full permissions, and entry changes that it makes have no author. For remote access, create a token with limited scopes in **Control Panel → Tools → MCP**.
 
 ## Checks and CI
@@ -194,7 +196,7 @@ Know these points:
 
 `.github/workflows/ci.yml` runs on each pull request to `main`, in two jobs:
 
-1. **Lint, Types & Tests** - Validates `composer.json`, audits the dependencies for security advisories, and runs the linters, PHPStan and the unit tests.
+1. **Lint, Types & Tests** - Validates `composer.json`, audits the dependencies for security advisories, and runs the linters, PHPStan, the type coverage check and the unit tests.
 2. **Browser Tests** - Builds the assets and runs the browser tests in Chromium. When a test fails, the job stores the screenshots as an artifact.
 
 The rules are strict on purpose. To change them, edit `phpstan.neon`, `rector.php`, `pint.json`, `eslint.config.mjs`, `config/essentials.php`, or the `test:*` scripts in `composer.json`.
