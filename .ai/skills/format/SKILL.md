@@ -1,4 +1,5 @@
 ---
+name: format
 description: Format until no warnings/errors.
 ---
 

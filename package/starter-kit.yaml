@@ -1,6 +1,5 @@
 export_paths:
   - .ai
-  - .claude/commands
   - .claude/settings.json
   - .github/dependabot.yml
   - .github/workflows/ci.yml

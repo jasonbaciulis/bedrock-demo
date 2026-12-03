@@ -1,4 +1,5 @@
 ---
+name: reprompt
 description: Reprompt for a deeper version of the task.
 ---
 

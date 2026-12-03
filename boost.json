@@ -18,7 +18,11 @@
         "configuring-horizon",
         "tailwindcss-development",
         "debug-using-debugbar",
+        "format",
         "playwriter",
+        "pr",
+        "reprompt",
+        "test-cover",
         "ui-sdk"
     ]
 }

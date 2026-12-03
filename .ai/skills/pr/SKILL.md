@@ -1,4 +1,5 @@
 ---
+name: pr
 description: Commit the working changes, push the current branch and create a pull request to main.
 disable-model-invocation: true
 ---
