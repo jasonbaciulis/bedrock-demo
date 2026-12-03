@@ -1,6 +1,7 @@
 ---
 default_value: ''
-class: ''
+hidden_until_found: false
+class: 'flex flex-col gap-2'
 ---
 
 {{ once }}
@@ -10,7 +11,8 @@ class: ''
 {{ /once }}
 <ui-tabs
     {{ view:default_value | attribute:default-value }}
-    class="{{ ['flex flex-col gap-2', view:class] | classes | collapse_whitespace }}"
+    {{ view:hidden_until_found ?= 'hidden-until-found' }}
+    {{ view:class | attribute:class }}
 >
     {{ slot }}
 </ui-tabs>

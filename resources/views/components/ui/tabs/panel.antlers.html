@@ -1,12 +1,13 @@
 ---
 value: ''
 selected: false
+hidden_until_found: false
 class: ''
 ---
 
 <ui-tabs-panel
     value="{{ view:value }}"
-    {{ !view:selected ?= 'hidden' }}
+    {{ if !view:selected }}{{ view:hidden_until_found ? 'hidden="until-found"' : 'hidden' }}{{ /if }}
     {{ view:class | attribute:class }}
 >
     {{ slot }}
