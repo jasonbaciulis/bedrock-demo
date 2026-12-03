@@ -36,10 +36,7 @@
 <section id="{{ block_id }}" class="py-8 md:py-16 lg:py-20">
     <div class="container flex flex-col items-center gap-4 text-center xl:gap-6">
         <h1 class="h1 text-balance">{{ title }}</h1>
-        <s:partial:components.ui.text
-            size="lg"
-            class="prose text-muted-foreground max-w-3xl text-balance"
-        >
+        <s:partial:components.ui.text class="prose text-muted-foreground max-w-3xl text-balance">
             {{ text }}
         </s:partial:components.ui.text>
         <s:partial:components.buttons :buttons="buttons" class="gap-x-3" size="xl" />
