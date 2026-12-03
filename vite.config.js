@@ -31,6 +31,7 @@ export default defineConfig(({ mode }) => {
                     'resources/js/components/switch.js',
                     'resources/js/components/tabs.js',
                     'resources/js/components/toast.js',
+                    'resources/js/components/tooltip.js',
                     'resources/js/components/statamic-form.js',
                     'resources/js/components/youtube-poster.js',
                 ],
