@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Actions\StarterKit;
+namespace App\Support\StarterKit;
 
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\File;
@@ -11,14 +11,14 @@ use Statamic\Facades\YAML;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
-final readonly class FindMissingExportPaths
+final readonly class UnlistedExportFiles
 {
     /**
      * The installer copies only `export_paths`, so a kit version of a file in package/export must also be listed there.
      *
      * @return list<string>
      */
-    public function handle(string $kitPath): array
+    public function __invoke(string $kitPath): array
     {
         /** @var list<string> $exportPaths */
         $exportPaths = Arr::array(YAML::parse(File::get("{$kitPath}/starter-kit.yaml")), 'export_paths');

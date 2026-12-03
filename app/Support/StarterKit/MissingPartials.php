@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Actions\StarterKit;
+namespace App\Support\StarterKit;
 
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
@@ -13,14 +13,14 @@ use Statamic\View\Antlers\Language\Parser\DocumentParser;
 use Symfony\Component\Finder\Finder;
 use Symfony\Component\Finder\SplFileInfo;
 
-final readonly class FindMissingPartials
+final readonly class MissingPartials
 {
     private const array PARTIAL_TAGS = ['partial', 'include'];
 
     /**
      * @return list<string>
      */
-    public function handle(string $exportPath): array
+    public function __invoke(string $exportPath): array
     {
         $viewsPath = "{$exportPath}/resources/views";
         $problems = [];

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use App\Actions\StarterKit\FindMissingPartials;
+use App\Support\StarterKit\MissingPartials;
 use Illuminate\Support\Facades\File;
 
 function partialsExportPath(): string
 {
-    return storage_path('framework/testing/find-missing-partials');
+    return storage_path('framework/testing/missing-partials');
 }
 
 function exportView(string $path, string $contents = ''): void
@@ -26,7 +26,7 @@ test('no partial is reported when the included partial was exported', function (
     exportView('page.antlers.html', $include);
     exportView($partialPath);
 
-    expect((new FindMissingPartials)->handle(partialsExportPath()))->toBeEmpty();
+    expect((new MissingPartials)(partialsExportPath()))->toBeEmpty();
 })->with([
     'partial tag' => '{{ partial:hero }}',
     'partial component' => '<s:partial:hero />',
@@ -44,20 +44,20 @@ test('a partial name with dots is found in the nested folder', function (): void
     exportView('page.antlers.html', '{{ partial:components.ui.button }}');
     exportView('components/ui/button.antlers.html');
 
-    expect((new FindMissingPartials)->handle(partialsExportPath()))->toBeEmpty();
+    expect((new MissingPartials)(partialsExportPath()))->toBeEmpty();
 });
 
 test('a partial that was not exported is reported once with the view that includes it', function (): void {
     exportView('blocks/hero.antlers.html', '<s:partial:components/missing>{{ partial:components/missing }}</s:partial:components/missing>');
 
-    expect((new FindMissingPartials)->handle(partialsExportPath()))
+    expect((new MissingPartials)(partialsExportPath()))
         ->toBe(['resources/views/blocks/hero.antlers.html includes the partial components/missing, which was not exported']);
 });
 
 test('a partial name built from a variable is not reported', function (string $include): void {
     exportView('page.antlers.html', $include);
 
-    expect((new FindMissingPartials)->handle(partialsExportPath()))->toBeEmpty();
+    expect((new MissingPartials)(partialsExportPath()))->toBeEmpty();
 })->with([
     'interpolated name' => '{{ partial:blocks/{type} }}',
     'interpolated src parameter' => '<s:partial src="blocks/{type}" />',
@@ -67,5 +67,5 @@ test('a partial name built from a variable is not reported', function (string $i
 test('a partial in an Antlers comment is not reported', function (): void {
     exportView('page.antlers.html', '{{# {{ partial:components/missing }} #}}');
 
-    expect((new FindMissingPartials)->handle(partialsExportPath()))->toBeEmpty();
+    expect((new MissingPartials)(partialsExportPath()))->toBeEmpty();
 });

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-use App\Actions\StarterKit\FindMissingExportPaths;
+use App\Support\StarterKit\UnlistedExportFiles;
 use Illuminate\Support\Facades\File;
 use Statamic\Facades\YAML;
 
 function exportPathsKitPath(): string
 {
-    return storage_path('framework/testing/find-missing-export-paths');
+    return storage_path('framework/testing/unlisted-export-files');
 }
 
 /**
@@ -38,7 +38,7 @@ test('no file is reported when export_paths lists the file or its folder', funct
     exportedKitFile('resources/forms/contact.yaml');
     exportedKitFile('resources/views/components/ui/button.antlers.html');
 
-    expect((new FindMissingExportPaths)->handle(exportPathsKitPath()))->toBeEmpty();
+    expect((new UnlistedExportFiles)(exportPathsKitPath()))->toBeEmpty();
 });
 
 test('an exported file that export_paths does not list is reported', function (): void {
@@ -46,7 +46,7 @@ test('an exported file that export_paths does not list is reported', function ()
     exportedKitFile('resources/views/components/ui-legacy/button.antlers.html');
     exportedKitFile('resources/views/partials/nav-header-mob.antlers.html');
 
-    expect((new FindMissingExportPaths)->handle(exportPathsKitPath()))->toBe([
+    expect((new UnlistedExportFiles)(exportPathsKitPath()))->toBe([
         'resources/views/components/ui-legacy/button.antlers.html is in the kit, but not in export_paths, so the installer skips it',
         'resources/views/partials/nav-header-mob.antlers.html is in the kit, but not in export_paths, so the installer skips it',
     ]);

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-use App\Actions\StarterKit\FindMissingFieldsets;
+use App\Support\StarterKit\MissingFieldsets;
 use Illuminate\Support\Facades\File;
 
 function fieldsetsExportPath(): string
 {
-    return storage_path('framework/testing/find-missing-fieldsets');
+    return storage_path('framework/testing/missing-fieldsets');
 }
 
 function exportYaml(string $path, string $contents = ''): void
@@ -46,7 +46,7 @@ test('no fieldset is reported when every referenced fieldset was exported', func
     exportYaml('fieldsets/buttons.yaml');
     exportYaml('fieldsets/forms/contact.yaml');
 
-    expect((new FindMissingFieldsets)->handle(fieldsetsExportPath()))->toBeEmpty();
+    expect((new MissingFieldsets)(fieldsetsExportPath()))->toBeEmpty();
 });
 
 test('an imported fieldset that was not exported is reported', function (): void {
@@ -56,7 +56,7 @@ test('an imported fieldset that was not exported is reported', function (): void
             import: buttons
         YAML);
 
-    expect((new FindMissingFieldsets)->handle(fieldsetsExportPath()))
+    expect((new MissingFieldsets)(fieldsetsExportPath()))
         ->toBe(['resources/fieldsets/hero.yaml uses the fieldset buttons, which was not exported']);
 });
 
@@ -71,7 +71,7 @@ test('the fieldset of a field reference is reported once when it was not exporte
             field: common.image
         YAML);
 
-    expect((new FindMissingFieldsets)->handle(fieldsetsExportPath()))
+    expect((new MissingFieldsets)(fieldsetsExportPath()))
         ->toBe(['resources/blueprints/user.yaml uses the fieldset common, which was not exported']);
 });
 
@@ -84,5 +84,5 @@ test('an inline field config is not taken for a fieldset reference', function ()
               type: text
         YAML);
 
-    expect((new FindMissingFieldsets)->handle(fieldsetsExportPath()))->toBeEmpty();
+    expect((new MissingFieldsets)(fieldsetsExportPath()))->toBeEmpty();
 });
