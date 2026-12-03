@@ -14,7 +14,7 @@
     x-cloak
     x-show="!isSubscribed"
     x-data="Newsletter({
-                form: $form('post', '/newsletter', {
+                form: $form('post', '{{ route:newsletter }}', {
                     email: '',
                     honeypot: '',
                 }),
