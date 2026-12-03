@@ -65,7 +65,6 @@ Route::prefix('projects/{project}')->name('projects.')->group(function (): void 
 
 ## Throttling
 
-- Every write endpoint a user can trigger rapid-fire (chat sends, read receipts, message edits) is throttled at `throttle:60,1` — the shared group for invokable-controller routes, `->middleware()` on resources.
+- Every write endpoint a user can trigger rapid-fire (chat sends, read receipts, message edits) is throttled.
 - One-shot state transitions (cancel, assign, finalize) don't need it; the policy and state machine already make repeats a no-op.
-- A public form that a guest sends once (newsletter signup, contact form) gets a lower inline limit: `throttle:10,1`.
 - Use a named limiter via `RateLimiter::for()` only when the limit needs logic, for example a key other than the IP address.
