@@ -17,6 +17,8 @@
         "testing-best-practices",
         "configuring-horizon",
         "tailwindcss-development",
-        "debug-using-debugbar"
+        "debug-using-debugbar",
+        "playwriter",
+        "ui-sdk"
     ]
 }

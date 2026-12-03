@@ -85,12 +85,14 @@
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force",
-            "@php artisan boost:update --ansi",
-            "@update:requirements"
+            "@update:requirements",
+            "@php artisan boost:update --ansi"
         ],
         "update:requirements": [
             "composer bump",
-            "bunx npm-check-updates -u"
+            "bunx npm-check-updates -u",
+            "bun install",
+            "bun run sync:skills"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",

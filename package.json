@@ -6,6 +6,7 @@
         "build": "bun run icons && vite build",
         "icons": "bun run icons:heroicons",
         "icons:heroicons": "rm -rf resources/svg/heroicons && mkdir -p resources/svg/heroicons && cp -R node_modules/heroicons/24/outline resources/svg/heroicons/outline && cp -R node_modules/heroicons/24/solid resources/svg/heroicons/solid",
+        "sync:skills": "rm -rf .ai/skills/ui-sdk && cp -R node_modules/@ui-sdk/core/skills/ui-sdk .ai/skills/",
         "lint": "prettier \"resources/**/*.{js,css,scss,html,antlers.html,blade.php}\" --write && eslint \"resources/js\" --fix",
         "test:lint": "prettier \"resources/**/*.{js,css,scss,html,antlers.html,blade.php}\" --check && eslint \"resources/js\" --max-warnings=0"
     },
