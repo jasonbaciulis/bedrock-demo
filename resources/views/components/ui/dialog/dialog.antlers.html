@@ -1,6 +1,5 @@
 ---
 modal: true
-class: ''
 ---
 
 {{ once }}
@@ -8,9 +7,6 @@ class: ''
         <s:vite src="resources/js/components/dialog.js" />
     {{ /push:scripts }}
 {{ /once }}
-<ui-dialog
-    modal="{{ view:modal === 'trap-focus' ? 'trap-focus' : (view:modal | bool_string) }}"
-    {{ view:class | attribute:class }}
->
+<ui-dialog modal="{{ view:modal === 'trap-focus' ? 'trap-focus' : (view:modal | bool_string) }}">
     {{ slot }}
 </ui-dialog>
