@@ -14,3 +14,4 @@ Before planning or editing, find the row whose globs match the file's path and r
 | app/Contracts/** | .ai/rules/interfaces.md |
 | app/Models/**, app/Builders/** | .ai/rules/models.md |
 | routes/** | .ai/rules/routes.md |
+| tests/** | .ai/rules/tests.md |
