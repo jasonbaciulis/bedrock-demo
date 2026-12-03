@@ -9,8 +9,8 @@ paths:
 
 Every template, style and script you write or change must meet WCAG 2.2 Level AA. An accessibility failure is a bug, the same as a broken page. Do not ship it and do not defer it.
 
-The design system copies its patterns from public-sector [GOV.UK Design System](https://design-system.service.gov.uk/components/) and [Base UI](https://github.com/mui/base-ui).
-Before you build a component, look at how those systems build it. Use their markup, keyboard behaviour and ARIA as the reference. Do not invent a new pattern when they already have one.
+The design system copies its patterns from public-sector [GOV.UK Design System](https://design-system.service.gov.uk/components/).
+Build interactive components with ui-sdk. It gives the keyboard behaviour, focus management and ARIA, so do not write them yourself. When ui-sdk does not ship a behaviour, build it from `@ui-sdk/core` (see the ui-sdk guideline).
 
 Check each item before you finish:
 

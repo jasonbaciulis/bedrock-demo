@@ -13,7 +13,7 @@ paths:
 
 - Which of the two shapes a controller takes depends on whether it manages a **model**:
   - **A model of that name exists** → resource controller, named for the model, using REST verbs: `ProjectController@show`, `EstimateController@store`.
-  - **No model of that name exists** → single-action invokable controller, named `<Verb><Subject>Controller`: `ReadWorkroomController`, `HireDeveloperController`, `SendWorkspaceMessageController`.
+  - **No model of that name exists** → single-action invokable controller, named `<Verb><Subject>Controller`: `ArchiveProjectController`, `AssignMemberController`, `SendWorkspaceMessageController`.
 - Invokable controllers still get their FormRequest, same as any other action. **The request mirrors the controller name**, swapping the `Controller` suffix for `Request`: `CancelProjectController` → `CancelProjectRequest`. Never prefix it with a REST verb the controller doesn't have — `StoreProjectCancellationRequest` reinvents the resource noun the invokable name exists to avoid.
 
 ## Authorization Lives in FormRequests
