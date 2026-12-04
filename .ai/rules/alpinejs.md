@@ -94,7 +94,7 @@ For modals/overlays inside deeply nested components:
 
 # Alpine.data, Alpine.store, Alpine.bind & Reactivity Primitives
 
-Name `Alpine.data()` components and `Alpine.store()` stores in PascalCase: `Alpine.data('StatamicForm')`, `Alpine.store('CookieDialog')`. The file that registers them stays kebab-case (`statamic-form.js`).
+Name `Alpine.data()` components and `Alpine.store()` stores in PascalCase: `Alpine.data('StatamicForm')`. The file that registers them stays kebab-case (`statamic-form.js`).
 
 ## Alpine.data() — Reusable Components
 
