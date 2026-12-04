@@ -20,56 +20,167 @@
             class="mx-auto grid max-w-3xl items-start gap-(--gap) min-[1400px]:grid-cols-4! min-[1900px]:grid-cols-5! md:grid-cols-2 lg:max-h-344 lg:max-w-none lg:grid-cols-3 lg:overflow-y-clip xl:max-w-[1600px] 2xl:max-w-[1900px]"
         >
             <div class="hidden flex-col gap-(--gap) min-[1400px]:flex">
-                {{# Preferences Form #}}
-                <div
-                    x-data="{ form: { theme: 'system', language: 'en', notifications: false } }"
-                    class="card"
-                >
-                    <div class="card__header">
-                        <p class="card__title">Preferences</p>
-                        <p class="card__description">Customize your experience.</p>
-                    </div>
-                    <div class="card__content">
-                        <s:partial:components.ui.form.field>
-                            <s:partial:components.ui.form.label display="Theme" />
-                            {{ theme_options = ['light' => 'Light mode', 'dark' => 'Dark mode', 'system' => 'System default'] }}
-                            <s:include:components.ui.form.radio-group
-                                id="preferences_theme"
-                                name="preferences_theme"
-                                :options="theme_options"
-                                default_value="system"
-                                x_model="form.theme"
-                            />
-                        </s:partial:components.ui.form.field>
-                        <s:partial:components.ui.form.field>
-                            <s:partial:components.ui.form.label display="Language" />
-                            {{ languages = ['en' => 'English', 'es' => 'Spanish', 'fr' => 'French', 'de' => 'German', 'it' => 'Italian', 'pt' => 'Portuguese', 'ru' => 'Russian', 'zh' => 'Chinese', 'ja' => 'Japanese', 'ko' => 'Korean', 'ar' => 'Arabic'] }}
-                            <s:include:components.ui.form.combobox
-                                id="preferences_language"
-                                name="preferences_language"
-                                placeholder="Select language…"
-                                :options="languages"
-                                x_model="form.language"
-                            />
-                        </s:partial:components.ui.form.field>
-                        <s:partial:components.ui.form.field class="flex items-center gap-3">
-                            <s:include:components.ui.form.switch
-                                id="preferences_notifications"
-                                name="preferences_notifications"
-                                x_model="form.notifications"
-                            />
-                            <s:partial:components.ui.form.label display="Notifications" />
-                        </s:partial:components.ui.form.field>
-                    </div>
-                    <div class="card__footer">
-                        <s:partial:components.ui.button
-                            class="w-full"
-                            variant="outline"
-                            type="button"
-                            as="button"
-                        >
-                            Save preferences
+                {{# Basics #}}
+                <div x-data="{ form: { choices: ['second'], enabled: true } }" class="card">
+                    <div class="flex flex-wrap gap-2">
+                        <s:partial:components.ui.button as="button" type="button">
+                            Button
+                            <s:svg src="heroicons/outline/arrow-right" />
                         </s:partial:components.ui.button>
+                        <s:partial:components.ui.button
+                            as="button"
+                            type="button"
+                            variant="secondary"
+                            label="Secondary"
+                        />
+                        <s:partial:components.ui.button
+                            as="button"
+                            type="button"
+                            variant="outline"
+                            label="Outline"
+                        />
+                    </div>
+                    <s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.label display="Name" hide_display="true" />
+                        <s:partial:components.ui.form.input-group>
+                            <s:include:components.ui.form.input
+                                id="basics_name"
+                                name="basics_name"
+                                placeholder="Name"
+                            />
+                            <s:partial:components.ui.form.input-group-addon>
+                                <s:svg src="heroicons/outline/magnifying-glass" />
+                            </s:partial:components.ui.form.input-group-addon>
+                        </s:partial:components.ui.form.input-group>
+                    </s:partial:components.ui.form.field>
+                    <s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.label display="Message" hide_display="true" />
+                        <s:include:components.ui.form.textarea
+                            id="basics_message"
+                            name="basics_message"
+                            rows="3"
+                            placeholder="Message"
+                        />
+                    </s:partial:components.ui.form.field>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <s:partial:components.ui.badge>Badge</s:partial:components.ui.badge>
+                        <s:partial:components.ui.badge variant="secondary">
+                            Secondary
+                        </s:partial:components.ui.badge>
+                        <s:partial:components.ui.badge variant="outline">
+                            Outline
+                        </s:partial:components.ui.badge>
+                        <div class="flex items-center gap-2">
+                            <s:partial:components.ui.form.field class="flex items-center">
+                                <s:partial:components.ui.form.label
+                                    display="Size"
+                                    hide_display="true"
+                                />
+                                {{ basics_sizes = ['small' => 'Small', 'large' => 'Large'] }}
+                                <s:include:components.ui.form.radio-group
+                                    id="basics_size"
+                                    name="basics_size"
+                                    :options="basics_sizes"
+                                    default_value="small"
+                                    class="flex gap-2"
+                                >
+                                    <label class="flex size-6 items-center justify-center">
+                                        <s:include:components.ui.form.radio
+                                            :id="id"
+                                            :value="value"
+                                        />
+                                        <span class="sr-only">{{ option }}</span>
+                                    </label>
+                                </s:include:components.ui.form.radio-group>
+                            </s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.field class="flex items-center">
+                                <s:partial:components.ui.form.label
+                                    display="Extras"
+                                    hide_display="true"
+                                />
+                                {{ basics_extras = ['first' => 'Gift wrap', 'second' => 'Express delivery'] }}
+                                <s:include:components.ui.form.checkbox-group
+                                    id="basics_extras"
+                                    name="basics_extras"
+                                    :options="basics_extras"
+                                    x_model="form.choices"
+                                    class="flex gap-2"
+                                >
+                                    <label class="flex size-6 items-center justify-center">
+                                        <s:include:components.ui.form.checkbox
+                                            :id="id"
+                                            :value="value"
+                                        />
+                                        <span class="sr-only">{{ option }}</span>
+                                    </label>
+                                </s:include:components.ui.form.checkbox-group>
+                            </s:partial:components.ui.form.field>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <s:partial:components.ui.dialog.dialog>
+                            <s:partial:components.ui.dialog.trigger variant="outline">
+                                Alert dialog
+                            </s:partial:components.ui.dialog.trigger>
+                            <s:partial:components.ui.dialog.backdrop />
+                            <s:partial:components.ui.dialog.content>
+                                <s:partial:components.ui.dialog.header>
+                                    <s:partial:components.ui.dialog.title>
+                                        Delete this draft?
+                                    </s:partial:components.ui.dialog.title>
+                                    <s:partial:components.ui.dialog.description>
+                                        You can't undo this.
+                                    </s:partial:components.ui.dialog.description>
+                                </s:partial:components.ui.dialog.header>
+                                <s:partial:components.ui.dialog.footer>
+                                    <s:partial:components.ui.dialog.close variant="outline">
+                                        Cancel
+                                    </s:partial:components.ui.dialog.close>
+                                    <s:partial:components.ui.dialog.close
+                                        variant="danger"
+                                        value="delete"
+                                    >
+                                        Delete
+                                    </s:partial:components.ui.dialog.close>
+                                </s:partial:components.ui.dialog.footer>
+                            </s:partial:components.ui.dialog.content>
+                        </s:partial:components.ui.dialog.dialog>
+                        <s:partial:components.ui.button-group aria_label="Draft actions">
+                            <s:partial:components.ui.button
+                                as="button"
+                                type="button"
+                                variant="outline"
+                            >
+                                Button group
+                            </s:partial:components.ui.button>
+                            <s:partial:components.ui.menu.menu>
+                                <s:partial:components.ui.menu.trigger
+                                    size="icon"
+                                    aria_label="More actions"
+                                >
+                                    <s:svg src="heroicons/outline/chevron-up" />
+                                </s:partial:components.ui.menu.trigger>
+                                <s:partial:components.ui.menu.content align="end">
+                                    <s:partial:components.ui.menu.item value="duplicate">
+                                        Duplicate
+                                    </s:partial:components.ui.menu.item>
+                                    <s:partial:components.ui.menu.item value="rename">
+                                        Rename
+                                    </s:partial:components.ui.menu.item>
+                                </s:partial:components.ui.menu.content>
+                            </s:partial:components.ui.menu.menu>
+                        </s:partial:components.ui.button-group>
+                        <s:partial:components.ui.form.field class="ms-auto flex items-center">
+                            <s:partial:components.ui.form.label
+                                display="Enabled"
+                                hide_display="true"
+                            />
+                            <s:include:components.ui.form.switch
+                                id="basics_enabled"
+                                name="basics_enabled"
+                                x_model="form.enabled"
+                            />
+                        </s:partial:components.ui.form.field>
                     </div>
                 </div>
 
@@ -130,12 +241,30 @@
                 </div>
 
                 {{# Job application #}}
-                <div x-data="{ form: { note: '' } }" class="card">
+                <div
+                    x-data="{ form: { portfolio: '', start: 'two_weeks', note: '' } }"
+                    class="card"
+                >
                     <div class="card__header">
                         <p class="card__title">Apply for this role</p>
                         <p class="card__description">Senior Statamic developer, remote.</p>
                     </div>
                     <div class="card__content">
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Portfolio" />
+                            <s:partial:components.ui.form.input-group>
+                                <s:partial:components.ui.form.input-group-addon>
+                                    https://
+                                </s:partial:components.ui.form.input-group-addon>
+                                <s:include:components.ui.form.input
+                                    id="application_portfolio"
+                                    name="application_portfolio"
+                                    autocomplete="url"
+                                    placeholder="yoursite.com"
+                                    x_model="form.portfolio"
+                                />
+                            </s:partial:components.ui.form.input-group>
+                        </s:partial:components.ui.form.field>
                         <s:partial:components.ui.form.field>
                             <s:partial:components.ui.form.label display="Resume" />
                             <s:include:components.ui.form.file-input
@@ -332,6 +461,7 @@
                         {{ delivery_options = [
                             'standard' => ['label' => 'Standard', 'description' => '3–5 working days'],
                             'express' => ['label' => 'Express', 'description' => 'Next working day'],
+                            'same_day' => ['label' => 'Same day', 'description' => 'Order before 12:00'],
                             'pickup' => ['label' => 'Store pickup', 'description' => 'Ready in 2 hours'],
                         ] }}
                         <s:include:components.ui.form.radio-group
@@ -703,211 +833,6 @@
                 </div>
             </div>
             <div class="hidden flex-col gap-(--gap) lg:flex">
-                {{# Basics #}}
-                <div x-data="{ form: { choices: ['second'], enabled: true } }" class="card">
-                    <div class="flex flex-wrap gap-2">
-                        <s:partial:components.ui.button as="button" type="button">
-                            Button
-                            <s:svg src="heroicons/outline/arrow-right" />
-                        </s:partial:components.ui.button>
-                        <s:partial:components.ui.button
-                            as="button"
-                            type="button"
-                            variant="secondary"
-                            label="Secondary"
-                        />
-                        <s:partial:components.ui.button
-                            as="button"
-                            type="button"
-                            variant="outline"
-                            label="Outline"
-                        />
-                    </div>
-                    <s:partial:components.ui.form.field>
-                        <s:partial:components.ui.form.label display="Name" hide_display="true" />
-                        <s:partial:components.ui.form.input-group>
-                            <s:include:components.ui.form.input
-                                id="basics_name"
-                                name="basics_name"
-                                placeholder="Name"
-                            />
-                            <s:partial:components.ui.form.input-group-addon>
-                                <s:svg src="heroicons/outline/magnifying-glass" />
-                            </s:partial:components.ui.form.input-group-addon>
-                        </s:partial:components.ui.form.input-group>
-                    </s:partial:components.ui.form.field>
-                    <s:partial:components.ui.form.field>
-                        <s:partial:components.ui.form.label display="Message" hide_display="true" />
-                        <s:include:components.ui.form.textarea
-                            id="basics_message"
-                            name="basics_message"
-                            rows="3"
-                            placeholder="Message"
-                        />
-                    </s:partial:components.ui.form.field>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <s:partial:components.ui.badge>Badge</s:partial:components.ui.badge>
-                        <s:partial:components.ui.badge variant="secondary">
-                            Secondary
-                        </s:partial:components.ui.badge>
-                        <s:partial:components.ui.badge variant="outline">
-                            Outline
-                        </s:partial:components.ui.badge>
-                        <div class="flex items-center gap-2">
-                            <s:partial:components.ui.form.field class="flex items-center">
-                                <s:partial:components.ui.form.label
-                                    display="Size"
-                                    hide_display="true"
-                                />
-                                {{ basics_sizes = ['small' => 'Small', 'large' => 'Large'] }}
-                                <s:include:components.ui.form.radio-group
-                                    id="basics_size"
-                                    name="basics_size"
-                                    :options="basics_sizes"
-                                    default_value="small"
-                                    class="flex gap-2"
-                                >
-                                    <label class="flex size-6 items-center justify-center">
-                                        <s:include:components.ui.form.radio
-                                            :id="id"
-                                            :value="value"
-                                        />
-                                        <span class="sr-only">{{ option }}</span>
-                                    </label>
-                                </s:include:components.ui.form.radio-group>
-                            </s:partial:components.ui.form.field>
-                            <s:partial:components.ui.form.field class="flex items-center">
-                                <s:partial:components.ui.form.label
-                                    display="Extras"
-                                    hide_display="true"
-                                />
-                                {{ basics_extras = ['first' => 'Gift wrap', 'second' => 'Express delivery'] }}
-                                <s:include:components.ui.form.checkbox-group
-                                    id="basics_extras"
-                                    name="basics_extras"
-                                    :options="basics_extras"
-                                    x_model="form.choices"
-                                    class="flex gap-2"
-                                >
-                                    <label class="flex size-6 items-center justify-center">
-                                        <s:include:components.ui.form.checkbox
-                                            :id="id"
-                                            :value="value"
-                                        />
-                                        <span class="sr-only">{{ option }}</span>
-                                    </label>
-                                </s:include:components.ui.form.checkbox-group>
-                            </s:partial:components.ui.form.field>
-                        </div>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <s:partial:components.ui.dialog.dialog>
-                            <s:partial:components.ui.dialog.trigger variant="outline">
-                                Alert dialog
-                            </s:partial:components.ui.dialog.trigger>
-                            <s:partial:components.ui.dialog.backdrop />
-                            <s:partial:components.ui.dialog.content>
-                                <s:partial:components.ui.dialog.header>
-                                    <s:partial:components.ui.dialog.title>
-                                        Delete this draft?
-                                    </s:partial:components.ui.dialog.title>
-                                    <s:partial:components.ui.dialog.description>
-                                        You can't undo this.
-                                    </s:partial:components.ui.dialog.description>
-                                </s:partial:components.ui.dialog.header>
-                                <s:partial:components.ui.dialog.footer>
-                                    <s:partial:components.ui.dialog.close variant="outline">
-                                        Cancel
-                                    </s:partial:components.ui.dialog.close>
-                                    <s:partial:components.ui.dialog.close
-                                        variant="danger"
-                                        value="delete"
-                                    >
-                                        Delete
-                                    </s:partial:components.ui.dialog.close>
-                                </s:partial:components.ui.dialog.footer>
-                            </s:partial:components.ui.dialog.content>
-                        </s:partial:components.ui.dialog.dialog>
-                        <s:partial:components.ui.button-group aria_label="Draft actions">
-                            <s:partial:components.ui.button
-                                as="button"
-                                type="button"
-                                variant="outline"
-                            >
-                                Button group
-                            </s:partial:components.ui.button>
-                            <s:partial:components.ui.menu.menu>
-                                <s:partial:components.ui.menu.trigger
-                                    size="icon"
-                                    aria_label="More actions"
-                                >
-                                    <s:svg src="heroicons/outline/chevron-up" />
-                                </s:partial:components.ui.menu.trigger>
-                                <s:partial:components.ui.menu.content align="end">
-                                    <s:partial:components.ui.menu.item value="duplicate">
-                                        Duplicate
-                                    </s:partial:components.ui.menu.item>
-                                    <s:partial:components.ui.menu.item value="rename">
-                                        Rename
-                                    </s:partial:components.ui.menu.item>
-                                </s:partial:components.ui.menu.content>
-                            </s:partial:components.ui.menu.menu>
-                        </s:partial:components.ui.button-group>
-                        <s:partial:components.ui.form.field class="ms-auto flex items-center">
-                            <s:partial:components.ui.form.label
-                                display="Enabled"
-                                hide_display="true"
-                            />
-                            <s:include:components.ui.form.switch
-                                id="basics_enabled"
-                                name="basics_enabled"
-                                x_model="form.enabled"
-                            />
-                        </s:partial:components.ui.form.field>
-                    </div>
-                </div>
-
-                {{# Event RSVP #}}
-                <div x-data="{ attending: 'yes' }" class="card">
-                    <div class="card__header">
-                        <div class="flex items-center justify-between gap-2">
-                            <p class="card__title">Statamic meetup</p>
-                            <s:partial:components.ui.badge variant="secondary">
-                                Free entry
-                            </s:partial:components.ui.badge>
-                        </div>
-                        <p class="card__description">Thursday, 18:00. Online.</p>
-                    </div>
-                    <div class="card__content">
-                        <s:partial:components.ui.form.field>
-                            <s:partial:components.ui.form.label display="Are you coming?" />
-                            {{ attendance_options = ['yes' => 'Yes', 'maybe' => 'Maybe', 'no' => 'No'] }}
-                            <s:include:components.ui.form.radio-group
-                                id="rsvp_attending"
-                                name="rsvp_attending"
-                                :options="attendance_options"
-                                default_value="yes"
-                                x_model="attending"
-                                class="grid grid-cols-3 gap-2"
-                            >
-                                <s:include:components.ui.form.radio-chip :id="id" :value="value">
-                                    {{ option }}
-                                </s:include:components.ui.form.radio-chip>
-                            </s:include:components.ui.form.radio-group>
-                        </s:partial:components.ui.form.field>
-                    </div>
-                    <div class="card__footer">
-                        <s:partial:components.ui.button
-                            as="button"
-                            type="button"
-                            class="w-full"
-                            x_click="$toast.success('Thanks for your reply')"
-                        >
-                            Send RSVP
-                        </s:partial:components.ui.button>
-                    </div>
-                </div>
-
                 {{# Tabs #}}
                 {{# All panels share one grid cell, so the card keeps the height of the tallest panel and switching tabs does not move the cards below. Hidden panels stay in the layout but invisible. `hidden="until-found"` is used because Tailwind's preflight forces `display: none` on a plain `hidden`. #}}
                 {{ tab_class = 'btn text-foreground data-selected:bg-background inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 border border-transparent px-2 py-1 data-selected:shadow-sm' }}
@@ -1040,6 +965,100 @@
                         </s:partial:components.ui.carousel.carousel>
                     </div>
                 </div>
+
+                {{# Preferences Form #}}
+                <div
+                    x-data="{ form: { theme: 'system', language: 'en', notifications: false } }"
+                    class="card"
+                >
+                    <div class="card__header">
+                        <p class="card__title">Preferences</p>
+                        <p class="card__description">Customize your experience.</p>
+                    </div>
+                    <div class="card__content">
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Theme" />
+                            {{ theme_options = ['light' => 'Light mode', 'dark' => 'Dark mode', 'system' => 'System default'] }}
+                            <s:include:components.ui.form.radio-group
+                                id="preferences_theme"
+                                name="preferences_theme"
+                                :options="theme_options"
+                                default_value="system"
+                                x_model="form.theme"
+                            />
+                        </s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Language" />
+                            {{ languages = ['en' => 'English', 'es' => 'Spanish', 'fr' => 'French', 'de' => 'German', 'it' => 'Italian', 'pt' => 'Portuguese', 'ru' => 'Russian', 'zh' => 'Chinese', 'ja' => 'Japanese', 'ko' => 'Korean', 'ar' => 'Arabic'] }}
+                            <s:include:components.ui.form.combobox
+                                id="preferences_language"
+                                name="preferences_language"
+                                placeholder="Select language…"
+                                :options="languages"
+                                x_model="form.language"
+                            />
+                        </s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.field class="flex items-center gap-3">
+                            <s:include:components.ui.form.switch
+                                id="preferences_notifications"
+                                name="preferences_notifications"
+                                x_model="form.notifications"
+                            />
+                            <s:partial:components.ui.form.label display="Notifications" />
+                        </s:partial:components.ui.form.field>
+                    </div>
+                    <div class="card__footer">
+                        <s:partial:components.ui.button
+                            class="w-full"
+                            variant="outline"
+                            type="button"
+                            as="button"
+                        >
+                            Save preferences
+                        </s:partial:components.ui.button>
+                    </div>
+                </div>
+
+                {{# Event RSVP #}}
+                <div x-data="{ attending: 'yes' }" class="card">
+                    <div class="card__header">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="card__title">Statamic meetup</p>
+                            <s:partial:components.ui.badge variant="secondary">
+                                Free entry
+                            </s:partial:components.ui.badge>
+                        </div>
+                        <p class="card__description">Thursday, 18:00. Online.</p>
+                    </div>
+                    <div class="card__content">
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Are you coming?" />
+                            {{ attendance_options = ['yes' => 'Yes', 'maybe' => 'Maybe', 'no' => 'No'] }}
+                            <s:include:components.ui.form.radio-group
+                                id="rsvp_attending"
+                                name="rsvp_attending"
+                                :options="attendance_options"
+                                default_value="yes"
+                                x_model="attending"
+                                class="grid grid-cols-3 gap-2"
+                            >
+                                <s:include:components.ui.form.radio-chip :id="id" :value="value">
+                                    {{ option }}
+                                </s:include:components.ui.form.radio-chip>
+                            </s:include:components.ui.form.radio-group>
+                        </s:partial:components.ui.form.field>
+                    </div>
+                    <div class="card__footer">
+                        <s:partial:components.ui.button
+                            as="button"
+                            type="button"
+                            class="w-full"
+                            x_click="$toast.success('Thanks for your reply')"
+                        >
+                            Send RSVP
+                        </s:partial:components.ui.button>
+                    </div>
+                </div>
             </div>
             <div class="hidden flex-col gap-(--gap) min-[1900px]:flex">
                 {{# Move goal number input #}}
@@ -1158,35 +1177,6 @@
                     </div>
                 </div>
 
-                {{# Store finder #}}
-                <div x-data="{ store: 'london' }" class="card">
-                    <div class="card__header">
-                        <p class="card__title">Find a store</p>
-                        <p class="card__description">Opening hours of our shops.</p>
-                    </div>
-                    <div class="card__content">
-                        <s:partial:components.ui.form.field>
-                            <s:partial:components.ui.form.label display="City" />
-                            {{ store_cities = ['london' => 'London', 'berlin' => 'Berlin', 'paris' => 'Paris', 'madrid' => 'Madrid', 'rome' => 'Rome'] }}
-                            <s:include:components.ui.form.combobox
-                                id="store_city"
-                                name="store_city"
-                                placeholder="Select a city…"
-                                :options="store_cities"
-                                x_model="store"
-                            />
-                        </s:partial:components.ui.form.field>
-                        <dl class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 text-sm">
-                            <dt class="text-muted-foreground">Monday to Friday</dt>
-                            <dd class="tabular-nums">9:00–18:00</dd>
-                            <dt class="text-muted-foreground">Saturday</dt>
-                            <dd class="tabular-nums">10:00–16:00</dd>
-                            <dt class="text-muted-foreground">Sunday</dt>
-                            <dd>Closed</dd>
-                        </dl>
-                    </div>
-                </div>
-
                 {{# Page feedback #}}
                 <div x-data="{ helpful: null }" class="card">
                     <div class="card__header">
@@ -1225,6 +1215,35 @@
                         >
                             Send feedback
                         </s:partial:components.ui.button>
+                    </div>
+                </div>
+
+                {{# Store finder #}}
+                <div x-data="{ store: 'london' }" class="card">
+                    <div class="card__header">
+                        <p class="card__title">Find a store</p>
+                        <p class="card__description">Opening hours of our shops.</p>
+                    </div>
+                    <div class="card__content">
+                        <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="City" />
+                            {{ store_cities = ['london' => 'London', 'berlin' => 'Berlin', 'paris' => 'Paris', 'madrid' => 'Madrid', 'rome' => 'Rome'] }}
+                            <s:include:components.ui.form.combobox
+                                id="store_city"
+                                name="store_city"
+                                placeholder="Select a city…"
+                                :options="store_cities"
+                                x_model="store"
+                            />
+                        </s:partial:components.ui.form.field>
+                        <dl class="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 text-sm">
+                            <dt class="text-muted-foreground">Monday to Friday</dt>
+                            <dd class="tabular-nums">9:00–18:00</dd>
+                            <dt class="text-muted-foreground">Saturday</dt>
+                            <dd class="tabular-nums">10:00–16:00</dd>
+                            <dt class="text-muted-foreground">Sunday</dt>
+                            <dd>Closed</dd>
+                        </dl>
                     </div>
                 </div>
             </div>
