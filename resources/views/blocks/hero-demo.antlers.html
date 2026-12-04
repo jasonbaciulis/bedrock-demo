@@ -966,33 +966,33 @@
                     </div>
                 </div>
 
-                {{# Preferences Form #}}
+                {{# Display settings #}}
                 <div
-                    x-data="{ form: { theme: 'system', language: 'en', notifications: false } }"
+                    x-data="{ form: { text_size: 'default', language: 'en', high_contrast: false } }"
                     class="card"
                 >
                     <div class="card__header">
-                        <p class="card__title">Preferences</p>
-                        <p class="card__description">Customize your experience.</p>
+                        <p class="card__title">Display settings</p>
+                        <p class="card__description">Make this site easier to read.</p>
                     </div>
                     <div class="card__content">
                         <s:partial:components.ui.form.field>
-                            <s:partial:components.ui.form.label display="Theme" />
-                            {{ theme_options = ['light' => 'Light mode', 'dark' => 'Dark mode', 'system' => 'System default'] }}
+                            <s:partial:components.ui.form.label display="Text size" />
+                            {{ text_sizes = ['default' => 'Default', 'large' => 'Large', 'largest' => 'Largest'] }}
                             <s:include:components.ui.form.radio-group
-                                id="preferences_theme"
-                                name="preferences_theme"
-                                :options="theme_options"
-                                default_value="system"
-                                x_model="form.theme"
+                                id="display_text_size"
+                                name="display_text_size"
+                                :options="text_sizes"
+                                default_value="default"
+                                x_model="form.text_size"
                             />
                         </s:partial:components.ui.form.field>
                         <s:partial:components.ui.form.field>
                             <s:partial:components.ui.form.label display="Language" />
                             {{ languages = ['en' => 'English', 'es' => 'Spanish', 'fr' => 'French', 'de' => 'German', 'it' => 'Italian', 'pt' => 'Portuguese', 'ru' => 'Russian', 'zh' => 'Chinese', 'ja' => 'Japanese', 'ko' => 'Korean', 'ar' => 'Arabic'] }}
                             <s:include:components.ui.form.combobox
-                                id="preferences_language"
-                                name="preferences_language"
+                                id="display_language"
+                                name="display_language"
                                 placeholder="Select language…"
                                 :options="languages"
                                 x_model="form.language"
@@ -1000,11 +1000,11 @@
                         </s:partial:components.ui.form.field>
                         <s:partial:components.ui.form.field class="flex items-center gap-3">
                             <s:include:components.ui.form.switch
-                                id="preferences_notifications"
-                                name="preferences_notifications"
-                                x_model="form.notifications"
+                                id="display_high_contrast"
+                                name="display_high_contrast"
+                                x_model="form.high_contrast"
                             />
-                            <s:partial:components.ui.form.label display="Notifications" />
+                            <s:partial:components.ui.form.label display="High contrast" />
                         </s:partial:components.ui.form.field>
                     </div>
                     <div class="card__footer">
@@ -1014,7 +1014,7 @@
                             type="button"
                             as="button"
                         >
-                            Save preferences
+                            Save settings
                         </s:partial:components.ui.button>
                     </div>
                 </div>
