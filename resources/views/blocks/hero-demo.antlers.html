@@ -12,7 +12,6 @@
         <s:partial:components.buttons :buttons="buttons" class="gap-x-3" size="xl" />
     </div>
 
-    {{# The mask fades the panel into the page at the bottom. Popups use the top layer, so the clip and the mask do not cut them. #}}
     <div
         id="components"
         class="from-background to-muted relative mt-12 overflow-x-clip bg-linear-to-b to-[32rem] mask-b-from-[calc(100%-18rem)] px-6 pt-6 [--gap:--spacing(6)] min-[1900px]:[--gap:--spacing(10)]"
@@ -829,12 +828,11 @@
                                 </s:partial:components.ui.dialog.footer>
                             </s:partial:components.ui.dialog.content>
                         </s:partial:components.ui.dialog.dialog>
-                        <div class="flex">
+                        <s:partial:components.ui.button-group aria_label="Draft actions">
                             <s:partial:components.ui.button
                                 as="button"
                                 type="button"
                                 variant="outline"
-                                class="rounded-e-none"
                             >
                                 Button group
                             </s:partial:components.ui.button>
@@ -842,7 +840,6 @@
                                 <s:partial:components.ui.menu.trigger
                                     size="icon"
                                     aria_label="More actions"
-                                    class="rounded-s-none border-s-0"
                                 >
                                     <s:svg src="heroicons/outline/chevron-up" />
                                 </s:partial:components.ui.menu.trigger>
@@ -855,7 +852,7 @@
                                     </s:partial:components.ui.menu.item>
                                 </s:partial:components.ui.menu.content>
                             </s:partial:components.ui.menu.menu>
-                        </div>
+                        </s:partial:components.ui.button-group>
                         <s:partial:components.ui.form.field class="ms-auto flex items-center">
                             <s:partial:components.ui.form.label
                                 display="Enabled"
