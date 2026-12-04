@@ -28,6 +28,7 @@ export default defineConfig(({ mode }) => {
                     'resources/js/components/ranking.js',
                     'resources/js/components/rating.js',
                     'resources/js/components/select.js',
+                    'resources/js/components/slider.js',
                     'resources/js/components/switch.js',
                     'resources/js/components/tabs.js',
                     'resources/js/components/toast.js',
