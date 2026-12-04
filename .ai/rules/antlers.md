@@ -68,6 +68,14 @@ Antlers turns the strings `"true"` and `"false"` into booleans. A literal boolea
 <s:include:components.ui.form.select :multiple="multiple" />
 ```
 
+### Do not put `=` in a string inside an Antlers expression
+
+Inside `{{ }}`, Antlers reads `name=value` in a quoted string as a tag parameter when a space comes before it. The page fails with a `TypeError` from `PathDataManager::getData()`. This breaks Tailwind attribute variants such as `data-[orientation=vertical]:h-full` in a `['…', view:class] | classes` array. Write these classes in the plain `class` attribute outside `{{ }}`, or put them in a view-matter value and use that value in the array. Brackets without `=`, such as `grid-cols-[auto_1fr]`, are safe.
+
+```antlers
+class="grid {{ view:class }} data-[orientation=vertical]:h-full"
+```
+
 ### Use modifiers for formatting
 
 Example:
