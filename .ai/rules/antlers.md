@@ -47,16 +47,42 @@ variants:
 </section>
 ```
 
-### Use `attribute` modifier to pass variables to partials
+### Output attributes with modifiers, not `{{ if }}`
+
+Inside an HTML tag, output an attribute with the `attribute` modifier or with `?=`. Do not put `{{ if }}` around an attribute.
+
+- Use `attribute` when the attribute gets the value of the variable. The modifier writes nothing when the value is empty, `null` or `false`.
+- Use `?=` when the attribute has a fixed value, such as `aria-hidden="true"` or `loading="lazy"`, or for a boolean HTML attribute, such as `multiple`.
+- Do not use `attribute` with a boolean for an attribute that takes the values `"true"` and `"false"`, such as `aria-hidden`. For `true`, the modifier writes only the name (`aria-hidden`), and browsers read an empty `aria-*` value as the default. `to_string` writes `aria-hidden="1"`, and `bool_string` writes `aria-hidden="false"`.
+
+Incorrect:
 
 ```antlers
----
-class: ''
----
+<div {{ if view:id }}id="{{ view:id }}"{{ /if }} {{ if view:decorative }}aria-hidden="true"{{ /if }}>
+```
 
-<div {{ view:class | attribute:class }}>
-    ...
-</div>
+Correct:
+
+```antlers
+<div {{ view:id | attribute:id }} {{ view:decorative ?= 'aria-hidden="true"' }}>
+```
+
+Exceptions: use `{{ if }}` when:
+
+- One condition controls two or more attributes, or selects between different attributes.
+- The modifier version needs a nested ternary or a second condition. `{{ if }}` is easier to read.
+
+```antlers
+<ui-switch
+    {{ if view:x_model }}
+        x-effect="$el.checked = Boolean({{ view:x_model }})"
+        @checkedchange="{{ view:x_model }} = $event.detail.value"
+    {{ /if }}
+>
+
+<ui-tabs-panel
+    {{ if !view:selected }}{{ view:hidden_until_found ? 'hidden="until-found"' : 'hidden' }}{{ /if }}
+>
 ```
 
 ### Pass static booleans without a colon
