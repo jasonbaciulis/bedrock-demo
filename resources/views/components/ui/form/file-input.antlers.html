@@ -15,7 +15,7 @@ x_change: ''
 <ui-file-input
     name="{{ view:name }}{{ view:multiple ?= '[]' }}"
     {{ view:multiple ?= 'multiple' }}
-    {{ if view:multiple }}{{ view:max_files | attribute:max-files }}{{ /if }}
+    {{ (view:multiple ? view:max_files : '') | attribute:max-files }}
     {{ view:x_change | attribute:@valuechange }}
     {{ view:class | attribute:class }}
 >
