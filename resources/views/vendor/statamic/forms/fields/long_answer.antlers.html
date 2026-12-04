@@ -1,8 +1,8 @@
-<s:partial:components.ui.form.field x_invalid="form.invalid('{handle}')">
-    <s:partial:components.ui.form.label :display="display" :hide_display="hide_display" />
+<s:include:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:include:components.ui.form.label :display="display" :hide_display="hide_display" />
     <div class="grid gap-2">
         {{ if instructions }}
-            <s:partial:components.ui.form.instructions :instructions="instructions" />
+            <s:include:components.ui.form.instructions :instructions="instructions" />
         {{ /if }}
         <s:include:components.ui.form.textarea
             :id="id"
@@ -14,11 +14,11 @@
             x_change="form.validate('{handle}')"
         />
         {{ if character_limit }}
-            <s:partial:components.ui.form.char-counter
+            <s:include:components.ui.form.char-counter
                 model="form.{handle}"
                 :character_limit="character_limit"
             />
         {{ /if }}
-        <s:partial:components.ui.form.error :handle="handle" />
+        <s:include:components.ui.form.error :handle="handle" />
     </div>
-</s:partial:components.ui.form.field>
+</s:include:components.ui.form.field>

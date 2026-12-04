@@ -4,11 +4,11 @@
     {{ /push:scripts }}
 {{ /once }}
 {{ ranked_keys = value ?: (options | keys) }}
-<s:partial:components.ui.form.field x_invalid="form.invalid('{handle}')">
-    <s:partial:components.ui.form.label :display="display" :hide_display="hide_display" />
+<s:include:components.ui.form.field x_invalid="form.invalid('{handle}')">
+    <s:include:components.ui.form.label :display="display" :hide_display="hide_display" />
     <div class="grid gap-2">
         {{ if instructions }}
-            <s:partial:components.ui.form.instructions :instructions="instructions" />
+            <s:include:components.ui.form.instructions :instructions="instructions" />
         {{ /if }}
         <ui-ranking
             class="grid gap-3"
@@ -33,7 +33,7 @@
                         <span class="min-w-0 flex-1 font-medium wrap-break-word">
                             {{ options[option_key] ?? option_key }}
                         </span>
-                        <s:partial:components.ui.button
+                        <s:include:components.ui.button
                             as="ui-ranking-top"
                             variant="ghost"
                             size="xs"
@@ -41,14 +41,14 @@
                         >
                             <s:svg src="heroicons/outline/arrow-up" />
                             Top
-                        </s:partial:components.ui.button>
+                        </s:include:components.ui.button>
                         <input type="hidden" name="{{ name }}[]" value="{{ option_key }}" />
                     </ui-ranking-item>
                 {{ /foreach:ranked_keys }}
             </ui-ranking-list>
             <div class="flex flex-wrap gap-2">
                 <ui-ranking-move value="up">
-                    <s:partial:components.ui.button
+                    <s:include:components.ui.button
                         as="button"
                         variant="outline"
                         size="sm"
@@ -56,10 +56,10 @@
                     >
                         <s:svg src="heroicons/outline/chevron-up" />
                         Move up
-                    </s:partial:components.ui.button>
+                    </s:include:components.ui.button>
                 </ui-ranking-move>
                 <ui-ranking-move value="down">
-                    <s:partial:components.ui.button
+                    <s:include:components.ui.button
                         as="button"
                         variant="outline"
                         size="sm"
@@ -67,7 +67,7 @@
                     >
                         <s:svg src="heroicons/outline/chevron-down" />
                         Move down
-                    </s:partial:components.ui.button>
+                    </s:include:components.ui.button>
                 </ui-ranking-move>
             </div>
             <span id="{{ id }}-hint" class="sr-only">
@@ -76,6 +76,6 @@
                 and Escape to cancel.
             </span>
         </ui-ranking>
-        <s:partial:components.ui.form.error :handle="handle" />
+        <s:include:components.ui.form.error :handle="handle" />
     </div>
-</s:partial:components.ui.form.field>
+</s:include:components.ui.form.field>
