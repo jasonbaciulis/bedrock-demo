@@ -241,10 +241,7 @@
                 </div>
 
                 {{# Job application #}}
-                <div
-                    x-data="{ form: { portfolio: '', start: 'two_weeks', note: '' } }"
-                    class="card"
-                >
+                <div x-data="{ form: { portfolio: '', note: '' } }" class="card">
                     <div class="card__header">
                         <p class="card__title">Apply for this role</p>
                         <p class="card__description">Senior Statamic developer, remote.</p>
@@ -298,7 +295,7 @@
             <div class="flex flex-col gap-(--gap)">
                 {{# Contact Form #}}
                 <div
-                    x-data="{ form: { name: '', email: '', contact_person: null, message: '' } }"
+                    x-data="{ form: { name: '', email: '', country: null, contact_person: null, message: '' } }"
                     class="card"
                 >
                     <div class="card__header">
@@ -329,12 +326,24 @@
                             />
                         </s:partial:components.ui.form.field>
                         <s:partial:components.ui.form.field>
+                            <s:partial:components.ui.form.label display="Country" />
+                            <s:dictionary:countries emojis="false" as="countries">
+                                <s:include:components.ui.form.combobox
+                                    id="contact_country"
+                                    name="contact_country"
+                                    placeholder="Select a country…"
+                                    :options="countries"
+                                    x_model="form.country"
+                                />
+                            </s:dictionary:countries>
+                        </s:partial:components.ui.form.field>
+                        <s:partial:components.ui.form.field>
                             <s:partial:components.ui.form.label display="Contact person" />
                             {{ contact_people = [
-                                ['value' => 'olivia', 'label' => 'Olivia Martin', 'role' => 'Sales', 'initials' => 'OM'],
-                                ['value' => 'jackson', 'label' => 'Jackson Lee', 'role' => 'Support', 'initials' => 'JL'],
-                                ['value' => 'isabella', 'label' => 'Isabella Nguyen', 'role' => 'Design', 'initials' => 'IN'],
-                                ['value' => 'william', 'label' => 'William Kim', 'role' => 'Engineering', 'initials' => 'WK'],
+                                ['value' => 'olivia', 'label' => 'Olivia Martin', 'role' => 'Sales'],
+                                ['value' => 'jackson', 'label' => 'Jackson Lee', 'role' => 'Support'],
+                                ['value' => 'isabella', 'label' => 'Isabella Nguyen', 'role' => 'Design'],
+                                ['value' => 'william', 'label' => 'William Kim', 'role' => 'Engineering'],
                             ] }}
                             <s:include:components.ui.form.select
                                 id="contact_person"
@@ -344,12 +353,11 @@
                                 x_model="form.contact_person"
                             >
                                 <s:slot:item>
-                                    <span
-                                        aria-hidden="true"
-                                        class="bg-muted text-muted-foreground flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-medium"
-                                    >
-                                        {{ item:initials }}
-                                    </span>
+                                    <s:partial:components.ui.avatar
+                                        :name="label"
+                                        decorative="true"
+                                        class="bg-secondary-foreground text-secondary size-7 text-xs font-medium"
+                                    />
                                     <span class="grid">
                                         <span>{{ label | entities }}</span>
                                         <span class="text-muted-foreground text-xs">
@@ -842,7 +850,7 @@
                 >
                     <s:partial:components.ui.tabs.list
                         label="Services"
-                        class="bg-muted text-muted-foreground flex min-h-9 w-full items-center justify-center rounded-lg p-[3px] outline-none"
+                        class="bg-muted text-muted-foreground flex min-h-9 w-full items-center justify-center rounded-lg p-0.75 outline-none"
                     >
                         <s:partial:components.ui.tabs.tab value="ai-agents" :class="tab_class">
                             AI agents
@@ -966,55 +974,89 @@
                     </div>
                 </div>
 
-                {{# Display settings #}}
+                {{# Mortgage calculator #}}
                 <div
-                    x-data="{ form: { text_size: 'default', language: 'en', high_contrast: false } }"
+                    x-data="{
+                        form: { amount: 250000, rate: 0.04, years: 25 },
+                        get monthlyPayment() {
+                            const { amount, rate, years } = this.form
+                            if (amount === null || rate === null) return '—'
+                            const months = years * 12
+                            const monthlyRate = rate / 12
+                            const payment = (amount * monthlyRate) / (1 - (1 + monthlyRate) ** -months)
+                            return new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(payment)
+                        },
+                    }"
                     class="card"
                 >
                     <div class="card__header">
-                        <p class="card__title">Display settings</p>
-                        <p class="card__description">Make this site easier to read.</p>
+                        <p class="card__title">Mortgage calculator</p>
+                        <p class="card__description">See what your monthly payment could be.</p>
                     </div>
                     <div class="card__content">
                         <s:partial:components.ui.form.field>
-                            <s:partial:components.ui.form.label display="Text size" />
-                            {{ text_sizes = ['default' => 'Default', 'large' => 'Large', 'largest' => 'Largest'] }}
-                            <s:include:components.ui.form.radio-group
-                                id="display_text_size"
-                                name="display_text_size"
-                                :options="text_sizes"
-                                default_value="default"
-                                x_model="form.text_size"
+                            <s:partial:components.ui.form.label display="Loan amount" />
+                            {{ loan_amount_format = ['style' => 'currency', 'currency' => 'EUR', 'maximumFractionDigits' => 0] }}
+                            <s:include:components.ui.form.number-input
+                                id="mortgage_amount"
+                                name="mortgage_amount"
+                                x_model="form.amount"
+                                :min="10000"
+                                :max="2000000"
+                                :step="5000"
+                                :format="loan_amount_format"
                             />
                         </s:partial:components.ui.form.field>
                         <s:partial:components.ui.form.field>
-                            <s:partial:components.ui.form.label display="Language" />
-                            {{ languages = ['en' => 'English', 'es' => 'Spanish', 'fr' => 'French', 'de' => 'German', 'it' => 'Italian', 'pt' => 'Portuguese', 'ru' => 'Russian', 'zh' => 'Chinese', 'ja' => 'Japanese', 'ko' => 'Korean', 'ar' => 'Arabic'] }}
-                            <s:include:components.ui.form.combobox
-                                id="display_language"
-                                name="display_language"
-                                placeholder="Select language…"
-                                :options="languages"
-                                x_model="form.language"
+                            <s:partial:components.ui.form.label display="Interest rate" />
+                            {{ interest_rate_format = ['style' => 'percent', 'maximumFractionDigits' => 2] }}
+                            <s:include:components.ui.form.number-input
+                                id="mortgage_rate"
+                                name="mortgage_rate"
+                                x_model="form.rate"
+                                :min="0.0025"
+                                :max="0.15"
+                                :step="0.0025"
+                                :format="interest_rate_format"
                             />
                         </s:partial:components.ui.form.field>
-                        <s:partial:components.ui.form.field class="flex items-center gap-3">
-                            <s:include:components.ui.form.switch
-                                id="display_high_contrast"
-                                name="display_high_contrast"
-                                x_model="form.high_contrast"
-                            />
-                            <s:partial:components.ui.form.label display="High contrast" />
+                        <s:partial:components.ui.form.field>
+                            {{ mortgage_years_format = ['style' => 'unit', 'unit' => 'year', 'unitDisplay' => 'long'] }}
+                            <s:include:components.ui.form.slider
+                                id="mortgage_years"
+                                name="mortgage_years"
+                                x_model="form.years"
+                                :min="5"
+                                :max="40"
+                                :default_value="25"
+                                :format="mortgage_years_format"
+                            >
+                                <div class="flex items-center justify-between gap-4">
+                                    <s:partial:components.ui.form.label display="Term" />
+                                    <ui-slider-value
+                                        class="text-muted-foreground text-sm tabular-nums"
+                                    ></ui-slider-value>
+                                </div>
+                            </s:include:components.ui.form.slider>
                         </s:partial:components.ui.form.field>
+                        <p
+                            class="bg-muted flex items-baseline justify-between gap-4 rounded-lg p-4"
+                        >
+                            <span class="text-muted-foreground text-sm">Monthly payment</span>
+                            <span
+                                class="text-2xl font-semibold tracking-tight tabular-nums"
+                                x-text="monthlyPayment"
+                            ></span>
+                        </p>
                     </div>
                     <div class="card__footer">
                         <s:partial:components.ui.button
-                            class="w-full"
-                            variant="outline"
-                            type="button"
                             as="button"
+                            type="button"
+                            variant="outline"
+                            class="w-full"
                         >
-                            Save settings
+                            Talk to an adviser
                         </s:partial:components.ui.button>
                     </div>
                 </div>
