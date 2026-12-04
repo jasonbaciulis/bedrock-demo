@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
-use App\Actions\StarterKit\FindMissingExportPaths;
-use App\Actions\StarterKit\FindMissingFieldsets;
-use App\Actions\StarterKit\FindMissingPartials;
+use App\Support\StarterKit\MissingFieldsets;
+use App\Support\StarterKit\MissingPartials;
+use App\Support\StarterKit\UnlistedExportFiles;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -50,9 +50,9 @@ final class ExportStarterKitCommand extends Command
     ];
 
     public function handle(
-        FindMissingExportPaths $findMissingExportPaths,
-        FindMissingPartials $findMissingPartials,
-        FindMissingFieldsets $findMissingFieldsets,
+        UnlistedExportFiles $unlistedExportFiles,
+        MissingPartials $missingPartials,
+        MissingFieldsets $missingFieldsets,
     ): int {
         $kitPath = $this->kitPath();
 
@@ -71,7 +71,7 @@ final class ExportStarterKitCommand extends Command
         $this->components->task('Remove the tests of the export command', fn () => File::deleteDirectory("{$kitPath}/export/".self::EXPORT_COMMAND_TESTS));
         $this->components->task('Write the dev dependency versions', fn () => $this->writeHookDevDependencies($kitPath, $requireDev));
 
-        return $this->exportIsComplete($kitPath, $findMissingExportPaths, $findMissingPartials, $findMissingFieldsets) ? self::SUCCESS : self::FAILURE;
+        return $this->exportIsComplete($kitPath, $unlistedExportFiles, $missingPartials, $missingFieldsets) ? self::SUCCESS : self::FAILURE;
     }
 
     private function kitPath(): string
@@ -129,17 +129,17 @@ final class ExportStarterKitCommand extends Command
      */
     private function exportIsComplete(
         string $kitPath,
-        FindMissingExportPaths $findMissingExportPaths,
-        FindMissingPartials $findMissingPartials,
-        FindMissingFieldsets $findMissingFieldsets,
+        UnlistedExportFiles $unlistedExportFiles,
+        MissingPartials $missingPartials,
+        MissingFieldsets $missingFieldsets,
     ): bool {
         $exportPath = "{$kitPath}/export";
 
         return $this->checkPasses(
             [
-                ...$findMissingExportPaths->handle($kitPath),
-                ...$findMissingPartials->handle($exportPath),
-                ...$findMissingFieldsets->handle($exportPath),
+                ...$unlistedExportFiles($kitPath),
+                ...$missingPartials($exportPath),
+                ...$missingFieldsets($exportPath),
             ],
             success: 'export_paths lists all exported files, and all partials and fieldsets were exported.',
             fix: 'Add the missing files to export_paths in package/starter-kit.yaml.',

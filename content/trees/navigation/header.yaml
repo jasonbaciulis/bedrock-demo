@@ -1,76 +1,105 @@
 tree:
   -
-    id: 00889306-aa09-49b8-b91b-e9e7a72ed8a9
-    title: Features
+    id: 8e60d92d-eae8-4bcb-8b22-629cb12e1696
+    title: 'Getting started'
     data:
-      two_col_menu: true
+      layout: list
     children:
       -
-        id: 5e2933f5-10f3-4043-b585-903be44517d6
-        title: Blocks
+        id: 37088119-4c2d-47dc-b6ec-d570745e2591
+        title: Introduction
         url: '#faqs'
         data:
-          icon: square-3-stack-3d
-          description: 'Get the maximum flexibility when building pages'
-          badge: null
+          description: 'A Statamic starter kit with page block builder, accessible web components and AI tools.'
       -
-        id: eb572299-0404-472d-8b5d-7f056b60ebc5
-        title: Components
-        url: '#components'
+        id: d0e3478e-bafc-4145-9394-34c2e3a23760
+        title: Installation
+        url: 'https://github.com/jasonbaciulis/bedrock/blob/main/DOCUMENTATION.md#installation'
         data:
-          icon: squares-plus
-          description: 'Reusable Alpine.js components to speed up the dev'
+          description: 'Create a project with the Statamic CLI and start it with one command.'
       -
-        id: 62075822-c793-4249-9b24-069076cea08b
-        title: Navigations
-        url: '#footer'
+        id: 7807215a-64f0-4317-ae90-a9c4f1ee8de0
+        title: 'Page blocks'
+        url: 'https://github.com/jasonbaciulis/bedrock/blob/main/DOCUMENTATION.md#included-blocks'
         data:
-          icon: cursor-arrow-rays
-          description: 'Prebuilt header and footer navigations'
+          description: 'Build pages from blocks such as Article, FAQs, Contact and Blog Excerpt.'
       -
-        id: 4eb50211-ba7c-4e4c-89ca-05d6c1bdbb22
-        title: Globals
-        url: '#'
-        data:
-          icon: cog-6-tooth
-          description: 'Setup for commonly used global fields'
-      -
-        id: 7d075f6f-d08e-4412-98f7-17a4c02d1dd7
-        title: Styleguide
+        id: 75cc63f6-a98f-4595-8570-38e074dd297c
+        title: 'Style guide'
         url: '#style-guide'
         data:
-          icon: swatch
-          description: 'Test all your UI components in one place'
-          badge: New
+          description: 'See the grid, colors, buttons and typography on one page.'
   -
-    id: db467f1c-3d5e-4e0b-9a3f-695611b0c614
-    title: Company
+    id: 9c74a50b-ff08-426c-9cfb-6af66257c714
+    title: Components
+    data:
+      layout: two_columns
     children:
       -
-        id: c36169bf-64ea-4419-8bbb-cb3f873d5975
-        title: About
-        url: '#'
+        id: a04cebc3-528a-482b-9c6e-f7f41151771b
+        title: 'Form fields'
+        url: '#contact'
+        data:
+          description: 'Every Statamic field type, with labels, hints and error messages.'
       -
-        id: f837eb96-50bc-4acb-86fa-6cf0ce58a46c
-        entry: 506c8e50-bc23-4c16-b691-c8aca71c1258
+        id: 0c5b69ab-bd21-46ea-b16d-cf97bf29346f
+        title: Dialog
+        url: '#components'
+        data:
+          description: 'Opens content above the page and keeps focus inside until it closes.'
       -
-        id: 44d93252-4658-469c-a90d-143c1b7dd5f7
-        title: Careers
-        url: '#'
+        id: deb5649a-7ae8-4862-87af-685f59cea80e
+        title: Menu
+        url: '#components'
+        data:
+          description: 'A list of actions that opens from a button.'
+      -
+        id: 03a46e6a-f4a1-4aca-8b4c-120ac20b6ccd
+        title: Tabs
+        url: '#components'
+        data:
+          description: 'Shows one panel of content at a time, picked from a list of tabs.'
+      -
+        id: 712a72f6-cd86-482c-bd4d-eecad16adf40
+        title: Accordion
+        url: '#faqs'
+        data:
+          description: 'Shows and hides sections of content, as in the FAQs block.'
+      -
+        id: 0aa4e150-4b6d-4a75-a6ff-84eeec5d401f
+        title: Carousel
+        url: '#components'
+        data:
+          description: 'Moves through images or cards with buttons or a swipe.'
   -
-    id: 59d402c8-e333-4357-9102-b2dc4861985f
-    title: Resources
-    url: /
+    id: e65d9cd4-c9b9-4963-bd6e-b1bad7668f1d
+    title: 'With Icon'
     children:
       -
-        id: 70158ade-6909-4a46-bd7c-746a05f5757b
-        title: 'Help Center'
+        id: 1cc72bb6-5e61-4f33-a708-517be3e3a627
+        title: Backlog
         url: '#'
+        data:
+          icon: question-mark-circle
       -
-        id: 84447889-54da-4ed9-9fe2-1de5aa5af3ba
-        title: Documentation
+        id: 257059fe-34c4-4133-a3e4-b687c55c81b6
+        title: 'To do'
         url: '#'
+        data:
+          icon: ellipsis-horizontal-circle
+      -
+        id: 8f741fab-0b5f-48d2-9ce2-a64377ad962b
+        title: Done
+        url: '#'
+        data:
+          icon: check-circle
+      -
+        id: 02b4213d-595a-4774-b0a4-d01e406a5325
+        title: 'All issues'
+        url: '#'
+        data:
+          icon: arrow-right
   -
-    id: e839907d-05c4-4bde-9f27-174c7f610904
-    title: Pricing
+    id: b27b0298-bf7f-4848-ba28-1d21a346ec72
+    title: Docs
     url: '#'

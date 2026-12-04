@@ -52,7 +52,11 @@ To export the kit:
 php artisan bedrock:export-starter-kit ../bedrock
 ```
 
-The command replaces the previous export, writes the dev dependency versions for the post-install hook, and fails when a view or blueprint uses a partial or fieldset that the kit does not include.
+The command replaces the previous export and writes the dev dependency versions for the post-install hook. It fails when:
+
+- A dev dependency of the post-install hook is not in `require-dev` in `composer.json`. The command checks this before the export, so the kit repository does not change.
+- A file in the kit is not in `export_paths`, so the installer does not copy it.
+- A view or blueprint uses a partial or fieldset that the kit does not include.
 
 When you add a file that the kit needs, add it to `export_paths`. When a file has demo values, add a kit version to `package/export/` instead.
 

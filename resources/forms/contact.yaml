@@ -1,2 +1,371 @@
 title: Contact
+fields:
+  pages:
+    -
+      id: main
+      button_label: 'Send project brief'
+      show_previous_button: false
+      sections:
+        -
+          display: 'About you'
+          collapsibleInteracted: true
+          fields:
+            -
+              handle: about_you
+              field:
+                type: heading
+                display: 'About you'
+                subheading: 'Tell us who we will be working with.'
+            -
+              handle: name
+              field:
+                type: name
+                display: 'Full name'
+                placeholder: 'Jamie Schmidt'
+                width: 50
+                validate:
+                  - required
+                  - string
+                  - 'max:255'
+            -
+              handle: email
+              field:
+                autocomplete: email
+                type: email
+                display: 'Work email'
+                placeholder: jamie@company.com
+                width: 50
+                validate:
+                  - required
+                  - string
+                  - 'email:dns,rfc'
+                  - 'max:255'
+            -
+              handle: company
+              field:
+                type: short_answer
+                display: Company
+                autocomplete: organization
+                placeholder: 'Acme Inc.'
+                width: 50
+                validate:
+                  - sometimes
+                  - string
+                  - 'max:255'
+            -
+              handle: phone
+              field:
+                type: phone
+                display: Phone
+                autocomplete: tel
+                placeholder: '+1 (555) 123-4567'
+                width: 50
+                validate:
+                  - sometimes
+                  - string
+                  - 'max:255'
+            -
+              handle: is_decision_maker
+              field:
+                type: yes_no
+                display: 'Are you the person who signs off on this project?'
+                instructions: 'Select No for the conditional group demo.'
+                validate:
+                  - required
+            -
+              handle: decision_maker
+              field:
+                type: group
+                display: 'Who signs off?'
+                instructions: 'We will copy this person on the proposal.'
+                if:
+                  is_decision_maker: 'equals no'
+                fields:
+                  -
+                    handle: name
+                    field:
+                      type: name
+                      display: 'Their name'
+                      width: 50
+                      validate:
+                        - 'required_if:is_decision_maker,no'
+                        - string
+                        - 'max:255'
+                  -
+                    handle: email
+                    field:
+                      type: email
+                      display: 'Their email'
+                      width: 50
+                      validate:
+                        - 'required_if:is_decision_maker,no'
+                        - string
+                        - 'email:rfc'
+                        - 'max:255'
+        -
+          display: 'Your project'
+          collapsibleInteracted: true
+          fields:
+            -
+              handle: your_project
+              field:
+                type: heading
+                display: 'Your project'
+                subheading: 'Give us the big picture. Rough answers are fine.'
+            -
+              handle: project_type
+              field:
+                type: multi_choice
+                display: 'Project type'
+                width: 50
+                default: redesign
+                options:
+                  -
+                    key: new_site
+                    value: 'New website'
+                  -
+                    key: redesign
+                    value: Redesign
+                  -
+                    key: migration
+                    value: 'Migration to Statamic'
+                  -
+                    key: support
+                    value: 'Ongoing support'
+                validate:
+                  - required
+            -
+              handle: services
+              field:
+                type: checkboxes
+                display: 'Services you need'
+                instructions: 'Select all that apply.'
+                width: 50
+                options:
+                  -
+                    key: branding
+                    value: Branding
+                  -
+                    key: design
+                    value: 'UX & UI design'
+                  -
+                    key: statamic
+                    value: 'Statamic development'
+                  -
+                    key: laravel
+                    value: 'Laravel development'
+                validate:
+                  - required
+            -
+              handle: current_website
+              field:
+                type: website
+                display: 'Current website'
+                placeholder: 'https://acme.com'
+                width: 66
+                validate:
+                  - sometimes
+                  - active_url
+            -
+              handle: current_website_rating
+              field:
+                type: star_rating
+                display: 'How happy are you with it today?'
+                allow_half_stars: true
+            -
+              handle: goals
+              field:
+                type: long_answer
+                display: 'What should the new site achieve?'
+                instructions: 'Max 500 characters.'
+                placeholder: 'More qualified leads, faster pages, an easier way for the team to publish…'
+                character_limit: 500
+                validate:
+                  - required
+                  - string
+                  - 'max:500'
+            -
+              handle: brand_mood
+              field:
+                type: image_choice
+                display: 'Which mood fits your brand best?'
+                options:
+                  -
+                    id: qJ7sCWFVsY2nZ1G_McN0d
+                    key: bold
+                    label: 'Bold and energetic'
+                    image: images/jed-villejo-becc0nyip2g-unsplash.jpg
+                  -
+                    id: hFgSQTX0xXN8tLAXrCUYf
+                    key: calm
+                    label: 'Calm and organic'
+                    image: images/jeremy-bishop-vgjgvtsfys4-unsplash.jpg
+                  -
+                    id: T69EJGyfjTcU0RL-DYOg0
+                    key: editorial
+                    label: 'Clean and editorial'
+                    image: images/melanie-deziel-84g0uqydlt0-unsplash.jpg
+            -
+              handle: priorities
+              field:
+                type: ranking
+                display: 'Rank your priorities'
+                instructions: 'Most important first.'
+                options:
+                  -
+                    key: launch_speed
+                    value: 'Fast launch'
+                  -
+                    key: design
+                    value: 'Standout design'
+                  -
+                    key: performance
+                    value: 'SEO and performance'
+                  -
+                    key: editing
+                    value: 'Easy content editing'
+            -
+              handle: content_readiness
+              field:
+                type: opinion_scale
+                display: 'How ready is your content?'
+                max: 10
+                low_label: 'Not started'
+                middle_label: 'Half done'
+                high_label: 'Ready to publish'
+            -
+              handle: editor_count
+              field:
+                type: number
+                display: 'Content editors'
+                instructions: 'How many people will publish content?'
+                min: 1
+                max: 100
+                width: 50
+        -
+          display: 'Budget and timeline'
+          collapsibleInteracted: true
+          fields:
+            -
+              handle: budget_and_timeline
+              field:
+                type: heading
+                display: 'Budget and timeline'
+            -
+              handle: budget
+              field:
+                type: currency
+                display: 'Approximate budget'
+                instructions: 'A ballpark figure helps us suggest the right scope.'
+                currency: USD
+                width: 50
+            -
+              handle: budget_spacer
+              field:
+                type: spacer
+                display: 'Budget spacer'
+                width: 50
+            -
+              handle: launch_date
+              field:
+                type: date_picker
+                display: 'Ideal launch date'
+                width: 50
+            -
+              handle: attachments
+              field:
+                type: upload
+                display: Attachments
+                instructions: 'Add a brief, sitemap or brand guidelines. Up to 3 files.'
+                max_files: 3
+                store: true
+                container: assets
+                folder: attachments
+        -
+          display: 'Intro call'
+          collapsibleInteracted: true
+          fields:
+            -
+              handle: intro_call
+              field:
+                type: heading
+                display: 'Intro call'
+            -
+              handle: intro_call_banner
+              field:
+                type: banner
+                display: 'Free intro call'
+                content: 'We reply within one business day and book a free 30-minute call to go through your brief.'
+            -
+              handle: timezone
+              field:
+                type: dictionary
+                dictionary: timezones
+                display: Timezone
+                instructions: 'Dictionary (combobox) field'
+                placeholder: 'Select your timezone'
+                max_items: 1
+                width: 66
+                validate:
+                  - sometimes
+                  - string
+                  - 'max:255'
+            -
+              handle: call_time
+              field:
+                type: time_picker
+                display: 'Best time to call'
+                width: 33
+                instructions: 'Select the time'
+            -
+              handle: referral_source
+              field:
+                type: dropdown
+                display: 'How did you hear about us?'
+                instructions: 'Select Referral for the conditional field demo.'
+                width: 50
+                options:
+                  -
+                    key: statamic_community
+                    value: 'Statamic community'
+                  -
+                    key: google
+                    value: Google
+                  -
+                    key: twitter
+                    value: Twitter
+                  -
+                    key: linkedin
+                    value: LinkedIn
+                  -
+                    key: referral
+                    value: Referral
+            -
+              handle: referral_spacer
+              field:
+                type: spacer
+                display: 'Referral spacer'
+                width: 50
+            -
+              handle: referrer
+              field:
+                type: short_answer
+                display: 'Who referred you?'
+                placeholder: "We'd love to thank them"
+                width: 50
+                if:
+                  referral_source: 'equals referral'
+                validate:
+                  - sometimes
+                  - string
+                  - 'max:255'
+            -
+              handle: consent
+              field:
+                type: toggle
+                display: Consent
+                inline_label: 'By selecting this, you agree to our <a href="/privacy" target="_blank">privacy policy</a>.'
+                validate:
+                  - required
+                  - accepted
 honeypot: fax_number
