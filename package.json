@@ -17,7 +17,7 @@
         "@tailwindcss/forms": "^0.5.11",
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
-        "@ui-sdk/core": "^0.1.0-beta.24",
+        "@ui-sdk/core": "^0.1.0-beta.25",
         "@ui-sdk/web": "^0.1.0-beta.23",
         "alpinejs": "^3.17.6",
         "chokidar": "^6.0.0",
