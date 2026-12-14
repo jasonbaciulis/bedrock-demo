@@ -18,7 +18,7 @@
         "@tailwindcss/typography": "^0.5.20",
         "@tailwindcss/vite": "^4.3.5",
         "@ui-sdk/core": "^0.1.0-beta.24",
-        "@ui-sdk/web": "^0.1.0-beta.23",
+        "@ui-sdk/web": "^0.1.0-beta.25",
         "alpinejs": "^3.17.6",
         "chokidar": "^6.0.0",
         "concurrently": "^10.1.0",
