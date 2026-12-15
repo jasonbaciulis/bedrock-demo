@@ -5,7 +5,6 @@
 {{ elseif query == 'featured' }}
     {{ blog_posts = {collection:posts :limit="limit" featured="true" sort="date:desc"} }}
 {{ /if }}
-
 {{ if blog_posts }}
     <section id="{{ block_id }}" class="m-section">
         <div class="container">
