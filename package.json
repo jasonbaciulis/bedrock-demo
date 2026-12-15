@@ -20,10 +20,10 @@
         "@ui-sdk/core": "^0.1.0-beta.24",
         "@ui-sdk/web": "^0.1.0-beta.23",
         "alpinejs": "^3.17.6",
-        "chokidar": "^6.0.0",
+        "chokidar": "^6.0.1",
         "concurrently": "^10.1.0",
-        "eslint": "^10.16.0",
-        "eslint-config-prettier": "^10.1.9",
+        "eslint": "^10.17.0",
+        "eslint-config-prettier": "^10.2.0",
         "eslint-plugin-unicorn": "^80.0.0",
         "globals": "^17.15.0",
         "heroicons": "^2.2.0",
@@ -35,6 +35,6 @@
         "prettier-plugin-blade": "^3.3.3",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "tailwindcss": "^4.3.5",
-        "vite": "^8.4.1"
+        "vite": "^8.4.2"
     }
 }
