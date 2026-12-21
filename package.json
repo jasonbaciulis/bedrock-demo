@@ -24,7 +24,7 @@
         "concurrently": "^10.1.0",
         "eslint": "^10.17.0",
         "eslint-config-prettier": "^10.2.0",
-        "eslint-plugin-unicorn": "^80.0.0",
+        "eslint-plugin-unicorn": "^81.0.2",
         "globals": "^17.15.0",
         "heroicons": "^2.2.0",
         "laravel-vite-plugin": "^3.2.1",
