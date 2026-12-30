@@ -46,7 +46,6 @@ final class ExportStarterKitCommand extends Command
         'phpstan/phpstan',
         'phpunit/phpunit',
         'rector/rector',
-        'roave/security-advisories',
     ];
 
     public function handle(
